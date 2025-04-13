@@ -23,7 +23,7 @@ namespace Mawared.Controllers
             try
             {
                 return Ok(await _registrationService.GetRegistrationsByCompanyIdAsync(CompanyId));
-            }
+        }
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
@@ -55,7 +55,7 @@ namespace Mawared.Controllers
                 return NotFound(ex.Message);
             }
             catch (Exception)
-            {
+        {
                 return StatusCode(500, "An unexpected error occurred.");
             }
         }

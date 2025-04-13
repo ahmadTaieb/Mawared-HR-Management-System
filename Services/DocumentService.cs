@@ -4,42 +4,47 @@ using Mawared.Entities;
 using Mawared.Interfaces;
 using System.ComponentModel.Design;
 
-public class DocumentService : IDocumentService
+namespace Mawared.Services
 {
-    private readonly IMapper _mapper;
+    public class DocumentService : IDocumentService
+    {
+        private readonly IUnitOfWork _unitOfWork;
+        private readonly IMapper _mapper;
     private readonly IUnitOfWork _unitOfWork;
-
+    
     public DocumentService(IMapper mapper, IUnitOfWork unitOfWork)
-    {
-        _mapper = mapper;
-        _unitOfWork = unitOfWork;
-    }
+        {
+            
+            _mapper = mapper;
+            _unitOfWork = unitOfWork;
+            
+        }
 
-    public async Task<IEnumerable<DocumentDto>> GetAllDocumentsAsync()
-    {
+        public async Task<IEnumerable<DocumentDto>> GetAllDocumentsAsync()
+        {
         var documents = await _unitOfWork.DocumentRepository.GetAllAsync();
-        return _mapper.Map<IEnumerable<DocumentDto>>(documents);
-    }
+            return _mapper.Map<IEnumerable<DocumentDto>>(documents);
+        }
 
     public async Task<DocumentDto?> GetDocumentByIdAsync(Guid id)
-    {
+        {
         var document = await _unitOfWork.DocumentRepository.GetByIdAsync(id);
         return document == null ? null : _mapper.Map<DocumentDto>(document);
-    }
+        }
 
-    public async Task<IEnumerable<DocumentDto>> GetDocumentsByCompanyAsync(Guid companyId)
-    {
+        public async Task<IEnumerable<DocumentDto>> GetDocumentsByCompanyAsync(Guid companyId)
+        {
         var company = _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
         if (company == null)
         {
             throw new KeyNotFoundException($"company with id {companyId} not found");
         }
         var documents = await _unitOfWork.DocumentRepository.GetByCompanyAsync(companyId);
-        return _mapper.Map<IEnumerable<DocumentDto>>(documents);
-    }
+            return _mapper.Map<IEnumerable<DocumentDto>>(documents);
+        }
 
     public async Task<DocumentDto?> UploadDocumentAsync(DocumentCreateDto dto)
-    {
+        {
         if (dto.File == null || dto.File.Length == 0)
             return null;
 
@@ -76,10 +81,10 @@ public class DocumentService : IDocumentService
         };
 
         await _unitOfWork.DocumentRepository.AddAsync(document);
-        await _unitOfWork.Complete();
+            await _unitOfWork.Complete();
 
-        return _mapper.Map<DocumentDto>(document);
-    }
+            return _mapper.Map<DocumentDto>(document);
+        }
 
     public async Task<bool> UpdateDocumentAsync(Guid id, DocumentUpdateDto dto)
     {
@@ -111,11 +116,11 @@ public class DocumentService : IDocumentService
         }
 
         _unitOfWork.DocumentRepository.Update(document);
-        return await _unitOfWork.Complete();
-    }
+            return await _unitOfWork.Complete();
+        }
 
-    public async Task<bool> DeleteDocumentAsync(Guid id)
-    {
+        public async Task<bool> DeleteDocumentAsync(Guid id)
+        {
         var document = await _unitOfWork.DocumentRepository.GetByIdAsync(id);
         if (document == null)
             return false;
@@ -125,7 +130,7 @@ public class DocumentService : IDocumentService
         _unitOfWork.DocumentRepository.Delete(document);
         await _unitOfWork.Complete();
         return true;
-    }
+        }
 
     private async Task<string> UploadNewFile(IFormFile file)
     {

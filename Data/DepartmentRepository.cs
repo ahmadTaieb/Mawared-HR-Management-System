@@ -1,6 +1,9 @@
 ﻿using Mawared.Entities;
 using Mawared.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using System;
 
 namespace Mawared.Data
 {
@@ -19,7 +22,7 @@ namespace Mawared.Data
                 .Where(d => d.CompanyId == companyId)
                 .Include(d => d.Manager)
                 .Include(d => d.ParentDepartment)
-                .Include(d => d.SubDepartments) 
+                .Include(d => d.SubDepartments)
                 .ToListAsync();
         }
 
@@ -29,7 +32,7 @@ namespace Mawared.Data
                 .Include(d => d.Company)
                 .Include(d => d.Manager)
                 .Include(d => d.ParentDepartment)
-                .Include(d => d.SubDepartments) 
+                .Include(d => d.SubDepartments)
                 .FirstOrDefaultAsync(d => d.Id == id);
         }
         public async Task<Department?> GetByIdWithSubDepartmentsAsync(Guid id)
@@ -42,14 +45,14 @@ namespace Mawared.Data
         public async Task AddAsync(Department department)
         {
             await _context.Departments.AddAsync(department);
-            
+
         }
 
         public async Task UpdateAsync(Department department)
         {
 
-             _context.Entry(department).State = EntityState.Modified; 
-            
+            _context.Entry(department).State = EntityState.Modified;
+
         }
 
         public async Task DeleteAsync(Department department)

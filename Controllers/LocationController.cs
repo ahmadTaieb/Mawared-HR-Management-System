@@ -21,8 +21,8 @@ namespace Mawared.Controllers
         {
             try
             {
-                return Ok(await _locationService.GetByCompanyAsync(companyId));
-            }
+            return Ok(await _locationService.GetByCompanyAsync(companyId));
+        }
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
@@ -63,10 +63,10 @@ namespace Mawared.Controllers
         public async Task<IActionResult> UpdateAsync(Guid id, UpdateLocationDto dto)
         {
             try
-            {
-                await _locationService.UpdateAsync(id, dto);
-                return NoContent();
-            }
+        {
+            await _locationService.UpdateAsync(id, dto);
+            return NoContent();
+        }
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
@@ -82,10 +82,10 @@ namespace Mawared.Controllers
         public async Task<IActionResult> DeleteAsync(Guid id)
         {
             try
-            {
-                await _locationService.DeleteAsync(id);
-                return NoContent();
-            }
+        {
+            await _locationService.DeleteAsync(id);
+            return NoContent();
+        }
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);

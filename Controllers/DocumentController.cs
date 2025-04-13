@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Mawared.Controllers
 {
+    [Route("api/[controller]")]
     [ApiController]
     [Route("api/[controller]")]
 
@@ -64,12 +65,12 @@ namespace Mawared.Controllers
         public async Task<IActionResult> UpdateDocument(Guid id, [FromForm] DocumentUpdateDto dto)
         {
             try
-            {
+        {
                 var updated = await _documentService.UpdateDocumentAsync(id, dto);
                 if (!updated) return NotFound();
 
-                return NoContent();
-            }
+            return NoContent();
+        }
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);

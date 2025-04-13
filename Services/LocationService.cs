@@ -15,6 +15,7 @@ namespace Mawared.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
+
         public async Task<IEnumerable<LocationDto>> GetByCompanyAsync(Guid companyId)
         {
             var company =await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
@@ -36,7 +37,8 @@ namespace Mawared.Services
         public async Task<Guid> CreateAsync( CreateLocationDto dto)
         {
             var location = _mapper.Map<Location>(dto);
-            
+            location.CompanyId = companyId;
+
 
             if (dto.ParentId == null)
             {
@@ -57,7 +59,8 @@ namespace Mawared.Services
                 if (manager == null) throw new KeyNotFoundException($"manager with id {dto.ManagerId} not found");
             }
             var id = await _unitOfWork.LocationRepository.AddAsync(location);
-            
+
+            await _unitOfWork.LocationRepository.AddAsync(location);
             await _unitOfWork.Complete();
             return id;
         }

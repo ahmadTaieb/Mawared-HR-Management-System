@@ -24,7 +24,7 @@ namespace Mawared.Services
             if (company == null)
             {
                 throw new KeyNotFoundException($"company with id {companyId} not found");
-            }
+        }
 
             var units = await _unitOfWork.BusinessUnitRepository.GetAllAsync(companyId);
             return _mapper.Map<IEnumerable<BusinessUnitResponseDto>>(units);
@@ -68,7 +68,7 @@ namespace Mawared.Services
             {
                 var manager = await _unitOfWork.UserRepository.GetUserByIdAsync(businessUnitDto.ManagerId);
                 if (manager == null)
-                {
+        {
                     throw new KeyNotFoundException($"manager with id {businessUnitDto.ManagerId} not found");
                 }
             }
