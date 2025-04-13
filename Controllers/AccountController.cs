@@ -1,7 +1,10 @@
 ﻿using AutoMapper;
 using Mawared.DTOs;
 using Mawared.Entities;
+using Mawared.Errors;
 using Mawared.Interfaces;
+using Mawared.Interfaces.ServicesInterfaces;
+using Mawared.Services.Users;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,64 +12,66 @@ using Microsoft.EntityFrameworkCore;
 namespace Mawared.Controllers;
 
 public class AccountController(
-    UserManager<AppUser> userManager,
-    ITokenService tokenService,
-    IMapper mapper) : BaseApiController
+    IUserService userService
+     ) : BaseApiController
 {
 
     [HttpPost("register")] // account/register
     public async Task<ActionResult<UserDto>> RegisterAsync(RegisterDto registerDto)
     {
-        if (await UserExistsAsync(registerDto.Username))
+        try
         {
-            return BadRequest("Username is taken");
+            UserDto response = await userService.Register(registerDto);
+            return Ok(response);
+
         }
-
-        var user = mapper.Map<AppUser>(registerDto);
-
-        user.UserName = registerDto.Username.ToLower();
-
-        var result = await userManager.CreateAsync(user, registerDto.Password);
-
-        if (!result.Succeeded)
+        catch (ApiException ex)
         {
-            return BadRequest(result.Errors);
+
+            return StatusCode(ex.StatusCode, new
+            {
+                statusCode = ex.StatusCode,
+                message = ex.Message,
+                details = ex.Details
+            });
+
         }
-
-        return new UserDto
+        catch (Exception ex)
         {
-            Email = user.Email,
-            Username = user.UserName,
-            Token = await tokenService.CreateTokenAsync(user),
-            KnownAs = user.KnownAs,
-            Gender = user.Gender
-        };
+            ApiException exception = new(500, ex.Message, null);
+            return StatusCode(500, exception);
+
+        }
     }
 
     [HttpPost("login")]
     public async Task<ActionResult<UserDto>> LoginAsync(LoginDto loginDto)
     {
-        var user = await userManager.Users
-                .FirstOrDefaultAsync(x =>
-                    x.NormalizedUserName == loginDto.Username.ToUpper());
-
-        if (user == null || user.UserName == null)
+        try
         {
-            return Unauthorized("Invalid username");
+            UserDto response = await userService.LogIn(loginDto);
+            return Ok(response);
+
         }
-
-        return new UserDto
+        catch (ApiException ex)
         {
-            Username = user.UserName,
-            KnownAs = user.KnownAs,
-            Token = await tokenService.CreateTokenAsync(user),
-            Gender = user.Gender
-        };
+
+            return StatusCode(ex.StatusCode, new
+            {
+                statusCode = ex.StatusCode,
+                message = ex.Message,
+                details = ex.Details
+            });
+
+        }
+        catch (Exception ex)
+        {
+            ApiException exception = new(500, ex.Message, null);
+            return StatusCode(500, exception);
+
+        }
     }
 
-    private async Task<bool> UserExistsAsync(string username)
-    {
-        return await userManager.Users.AnyAsync(x => x.NormalizedUserName == username.ToUpper());
-    }
+    
 }
 

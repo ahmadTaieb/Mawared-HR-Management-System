@@ -15,4 +15,7 @@ public class AppUser : IdentityUser<int>
     public required string City { get; set; }
     public required string Country { get; set; }
     public ICollection<AppUserRole> UserRoles { get; set; } = [];
+
+    public Guid? CompanyId { get; set; }
+
 }

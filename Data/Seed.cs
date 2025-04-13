@@ -24,6 +24,9 @@ public class Seed
             new() {Name = "Member"},
             new() {Name = "Admin"},
             new() {Name = "Moderator"},
+            new() {Name = "Employee"},
+            new() {Name = "HRManger"},
+           
         };
 
         foreach (var role in roles)

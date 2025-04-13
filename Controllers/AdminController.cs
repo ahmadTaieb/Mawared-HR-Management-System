@@ -1,4 +1,10 @@
-﻿using Mawared.Entities;
+﻿using AutoMapper;
+using Mawared.DTOs;
+using Mawared.Entities;
+using Mawared.Errors;
+using Mawared.Interfaces;
+using Mawared.Interfaces.ServicesInterfaces;
+using Mawared.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -6,7 +12,10 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Mawared.Controllers;
 
-public class AdminController(UserManager<AppUser> userManager) : BaseApiController
+public class AdminController(UserManager<AppUser> userManager,
+                             IMapper mapper,
+                             ITokenService tokenService
+                                  ) : BaseApiController
 {
     [Authorize(Policy = "RequireAdminRole")]
     [HttpGet("users-with-roles")]
@@ -48,4 +57,8 @@ public class AdminController(UserManager<AppUser> userManager) : BaseApiControll
 
         return Ok(await userManager.GetRolesAsync(user));
     }
+
+
+
+  
 }

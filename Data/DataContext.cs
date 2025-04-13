@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Mawared.Entities;
+using System.Data;
 
 namespace Mawared.Data;
 
@@ -9,6 +10,7 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
     IdentityUserClaim<int>, AppUserRole, IdentityUserLogin<int>, IdentityRoleClaim<int>,
     IdentityUserToken<int>>(options)
 {
+
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
