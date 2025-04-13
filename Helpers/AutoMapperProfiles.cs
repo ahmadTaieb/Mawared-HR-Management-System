@@ -17,6 +17,7 @@ public class AutoMapperProfiles : Profile
         CreateMap<RegisterDto, AppUser>();
 
 
+
         CreateMap<string, DateOnly>().ConvertUsing(s => DateOnly.Parse(s));
         CreateMap<DateTime, DateTime>().ConvertUsing(d => DateTime.SpecifyKind(d, DateTimeKind.Utc));
         CreateMap<DateTime?, DateTime?>().ConvertUsing(d => d.HasValue

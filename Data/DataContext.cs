@@ -2,14 +2,21 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Mawared.Entities;
+using System.Reflection.Emit;
 
 namespace Mawared.Data;
 
-public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, AppRole, int,
-    IdentityUserClaim<int>, AppUserRole, IdentityUserLogin<int>, IdentityRoleClaim<int>,
-    IdentityUserToken<int>>(options)
+public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, AppRole, Guid,
+    IdentityUserClaim<Guid>, AppUserRole, IdentityUserLogin<Guid>, IdentityRoleClaim<Guid>,
+    IdentityUserToken<Guid>>(options)
 {
-
+    public DbSet<Company> Companies { get; set; }
+    public DbSet<Document> Documents { get; set; }
+    public DbSet<CompanyNotificationSettings> CompanyNotificationSettings { get; set; }
+    public DbSet<Department> Departments { get; set; }
+    public DbSet<BusinessUnit> BusinessUnits { get; set; }
+    public DbSet<Registration> Registrations { get; set; }
+    public DbSet<Location> Locations { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -24,6 +31,64 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .HasMany(ur => ur.UserRoles)
             .WithOne(u => u.Role)
             .HasForeignKey(ur => ur.RoleId)
-            .IsRequired();
+        .IsRequired();
+
+        builder.Entity<Company>()
+        .HasOne(o => o.Admin) 
+        .WithMany() 
+        .HasForeignKey(o => o.AdminId) 
+        .OnDelete(DeleteBehavior.NoAction);
+
+        builder.Entity<Document>()
+            .HasOne(d => d.Company)
+            .WithMany()
+            .HasForeignKey(d => d.CompanyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+
+        builder.Entity<Department>()
+            .HasOne(d => d.Company)
+            .WithMany(c => c.Departments)
+            .HasForeignKey(d => d.CompanyId)
+            .OnDelete(DeleteBehavior.Cascade);  
+
+        
+        builder.Entity<Department>()
+            .HasOne(d => d.ParentDepartment)
+            .WithMany(d => d.SubDepartments)
+            .HasForeignKey(d => d.ParentDepartmentId)
+            .OnDelete(DeleteBehavior.Restrict);  
+
+        builder.Entity<Department>()
+            .HasOne(d => d.Manager)
+            .WithMany()
+            .HasForeignKey(d => d.ManagerId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        builder.Entity<BusinessUnit>()
+            .HasOne(wu => wu.Manager)
+            .WithMany()  
+            .HasForeignKey(wu => wu.ManagerId)
+            .OnDelete(DeleteBehavior.Restrict);  
+
+        builder.Entity<BusinessUnit>()
+            .HasOne(x => x.Company)
+            .WithMany(q => q.BusinessUnits)
+            .HasForeignKey(x => x.CompanyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<Registration>()
+            .HasOne(a => a.Company) 
+            .WithMany(b => b.Registrations)
+            .HasForeignKey(x => x.CompanyId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<Registration>()
+            .HasOne(r => r.ParentRegistration)
+            .WithMany(r => r.SubRegistrations)
+            .HasForeignKey(r => r.ParentRegistrationId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+
     }
 }

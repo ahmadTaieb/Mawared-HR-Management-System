@@ -18,6 +18,22 @@ public static class ApplicationServiceExtensions
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IUserRepository, UserRepository>();
         services.AddScoped<IUnitOfWork, UnitOfWork>();
+        services.AddScoped<ICompanyRepository, CompanyRepository>();
+        services.AddScoped<ICompanyService, CompanyService>();
+
+        services.AddScoped<IDocumentRepository, DocumentRepository>();
+        services.AddScoped<IDocumentService, DocumentService>();
+        services.AddScoped<ICompanyNotificationSettingsRepository, CompanyNotificationSettingsRepository>();
+        services.AddScoped<ICompanyNotificationSettingsService, CompanyNotificationSettingsService>();
+        services.AddScoped<IDepartmentService, DepartmentService>();
+        services.AddScoped<IDepartmentRepository, DepartmentRepository>();
+
+        services.AddScoped<IBusinessUnitService, BusinessUnitService>();
+        services.AddScoped<IBusinessUnitRepository, BusinessUnitRepository>();
+
+        services.AddScoped<IRegistrationRepository, RegistrationRepository>();
+        services.AddScoped<IRegistrationService, RegistrationService>();
+
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
         return services;
