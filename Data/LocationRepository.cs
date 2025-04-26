@@ -45,4 +45,5 @@ namespace Mawared.Data
             _context.Locations.Remove(location);
         }
     }
+}
 

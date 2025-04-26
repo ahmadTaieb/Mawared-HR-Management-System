@@ -11,6 +11,20 @@ namespace Mawared.Controllers
     {
         private readonly ICompanyService _companyService = companyService;
 
+        [HttpPost("{id}/logo")]
+        public async Task<IActionResult> UploadLogo(Guid id, IFormFile file)
+        {
+            await _companyService.UploadLogoAsync(id, file);
+            return NoContent(); 
+        }
+
+        [HttpDelete("{id}/logo")]
+        public async Task<IActionResult> RemoveLogo(Guid id)
+        {
+            await _companyService.RemoveLogoAsync(id);
+            return NoContent();
+        }
+
         [HttpGet("{id}")]
         public async Task<IActionResult> GetCompany(Guid id)
         {
@@ -34,12 +48,21 @@ namespace Mawared.Controllers
             return CreatedAtAction(nameof(GetCompany), new { id = createdCompany.AdminId }, createdCompany);
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateCompany(Guid id, [FromBody] CompanyDto companyDto)
+        [HttpPut("general-Info{id}")]
+        public async Task<IActionResult> UpdateGeneralInformation(Guid id, [FromBody] GeneralInformationDto companyDto)
         {
             if (companyDto is null) return BadRequest("Invalid data");
 
-            var updated = await _companyService.UpdateCompanyAsync(id, companyDto);
+            var updated = await _companyService.UpdateGeneralInformationAsync(id, companyDto);
+            return updated ? NoContent() : NotFound();
+        }
+
+        [HttpPut("contact-Info/{id}")]
+        public async Task<IActionResult> UpdateContactInformation(Guid id, [FromBody] ContactInformationDto companyDto)
+        {
+            if (companyDto is null) return BadRequest("Invalid data");
+
+            var updated = await _companyService.UpdateContactInformationAsync(id, companyDto);
             return updated ? NoContent() : NotFound();
         }
 

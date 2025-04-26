@@ -1,4 +1,6 @@
-﻿namespace Mawared.Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Mawared.Entities
 {
     public class Company
     {
@@ -6,20 +8,21 @@
         public Guid Id { get; set; }
         public Guid AdminId { get; set; }
         public AppUser Admin { get; set; }
-        public string Name { get; set; }
-        public string LogoUrl { get; set; }
-        public string BrandName { get; set; }
+        public string NameAr { get; set; }
+        public string NameEn { get; set; }
+        public string? LogoUrl { get; set; }
+        public string? BrandNameEn { get; set; }
+        public string? BrandNameAr {  get; set; }
+        public Guid AreaId { get; set; }
+        public Area Area {  get; set; }
         public string ContactNumber { get; set; }
-        public string Email { get; set; }
-        //public string AddressLine1 { get; set; }
-        //public string AddressLine2 { get; set; }
-        public string City { get; set; }
-        public string Country { get; set; }
-        public string Street { get; set; }
-        public string PostCode { get; set; }
+        //public string AdminEmail { get; set; }
+        public string? PO_box { get; set; }
         public string CurrencyType { get; set; }
-        public string MedicalInsuranceProviders { get; set; }
-        public string WebSiteUrl { get; set; }
+        public string? MedicalInsuranceProviders { get; set; }
+        public string? WebSiteUrl { get; set; }
+        public string? FaxNumber { get; set; }
+        public string? PostalCode { get; set; }
         public CompanyNotificationSettings NotificationSettings { get; set; }
         public virtual ICollection<Department> Departments { get; set; } = new List<Department>();
         public virtual ICollection<Registration> Registrations { get; set; } = new List<Registration>();

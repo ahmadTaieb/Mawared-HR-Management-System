@@ -1,4 +1,6 @@
-﻿using Mawared.Interfaces;
+﻿using Mawared.Entities;
+using Mawared.Interfaces;
+using System.Threading.Tasks;
 
 namespace Mawared.Data;
 
@@ -14,6 +16,7 @@ public class UnitOfWork(
     ILocationRepository locationRepository
 ) : IUnitOfWork
 {
+    public DataContext Context => context;
     public IUserRepository UserRepository => userRepository;
     public ICompanyRepository CompanyRepository => companyRepository;
     public IDepartmentRepository DepartmentRepository => departmentRepository;
@@ -30,6 +33,18 @@ public class UnitOfWork(
     public bool HasChanges()
     {
         return context.ChangeTracker.HasChanges();
+    }
+
+    public async Task<Guid> CreateArea(Area area)
+    {
+        context.Areas.Add(area);   
+        return  area.Id; 
+    }
+
+    public async Task<Guid?> CheckAreaIfExists(string country,string region,string city,string? addressAr,string? addressEn)
+    {
+        var area = context.Areas.FirstOrDefault(x=> x.Country == country && x.City == city && x.Region == region&& x.AddressEn == addressEn && x.AddressAr == addressAr);
+        return  area?.Id;
     }
 }
 

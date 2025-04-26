@@ -2,14 +2,16 @@
 
 namespace Mawared.Interfaces
 {
+    
     public interface IDocumentService
     {
         Task<IEnumerable<DocumentDto>> GetAllDocumentsAsync();
         Task<DocumentDto> GetDocumentByIdAsync(Guid id);
         Task<IEnumerable<DocumentDto>> GetDocumentsByCompanyAsync(Guid companyId);
-        Task<DocumentDto> AddDocumentAsync(DocumentDto documentDto);
-        Task<bool> UpdateDocumentAsync(Guid id, DocumentDto documentDto);
+        Task<DocumentDto> UploadDocumentAsync(DocumentDto dto);
+        Task<bool> UpdateDocumentAsync(Guid id, DocumentUpdateDto dto);
         Task<bool> DeleteDocumentAsync(Guid id);
     }
+   
 
 }

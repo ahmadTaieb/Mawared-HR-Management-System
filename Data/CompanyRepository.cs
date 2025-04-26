@@ -8,10 +8,11 @@ namespace Mawared.Data
     {
         private readonly DataContext _context = context;
 
-        public async Task<Company> GetCompanyByIdAsync(Guid id)
+        public async Task<Company?> GetCompanyByIdAsync(Guid id)
         {
             return await _context.Companies
-                .Include(o => o.Admin) 
+                .Include(o => o.Admin)
+                .Include(o => o.Area)
                 .FirstOrDefaultAsync(o => o.Id == id);
         }
 
@@ -19,6 +20,7 @@ namespace Mawared.Data
         {
             return await _context.Companies
                 .Include(o => o.Admin)
+                .Include(o => o.Area)
                 .ToListAsync();
         }
 

@@ -28,13 +28,40 @@ namespace Mawared.Services
             var company = _mapper.Map<Company>(companyDto);
             company.Id = Guid.NewGuid();
 
+            Guid? check =await _unitOfWork.CheckAreaIfExists(companyDto.Country, companyDto.Region, companyDto.City, companyDto.AddressAr, companyDto.AddressEn);
+            if (check != null)
+            {
+                company.AreaId = (Guid)check;
+            }
+            else
+            {
+                company.AreaId =await _unitOfWork.CreateArea(new Area
+                {
+                    Country = companyDto.Country,
+                    Region = companyDto.Region,
+                    City = companyDto.City,
+                    AddressAr = companyDto.AddressAr ?? null,
+                    AddressEn = companyDto.AddressEn ?? null
+                });
+              
+            }
+
             await _unitOfWork.CompanyRepository.AddCompanyAsync(company);
             await _unitOfWork.Complete();
 
             return _mapper.Map<CompanyDto>(company);
         }
 
-        public async Task<bool> UpdateCompanyAsync(Guid id, CompanyDto companyDto)
+        public async Task<bool> UpdateGeneralInformationAsync(Guid id, GeneralInformationDto companyDto)
+        {
+            var existingOrg = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
+            if (existingOrg is null) return false;
+
+            _mapper.Map(companyDto, existingOrg);
+            _unitOfWork.CompanyRepository.UpdateCompany(existingOrg);
+            return await _unitOfWork.Complete();
+        }
+        public async Task<bool> UpdateContactInformationAsync(Guid id, ContactInformationDto companyDto)
         {
             var existingOrg = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
             if (existingOrg is null) return false;
@@ -44,6 +71,7 @@ namespace Mawared.Services
             return await _unitOfWork.Complete();
         }
 
+
         public async Task<bool> DeleteCompanyAsync(Guid id)
         {
             var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
@@ -52,5 +80,66 @@ namespace Mawared.Services
             _unitOfWork.CompanyRepository.DeleteCompany(company);
             return await _unitOfWork.Complete();
         }
+        public async Task UploadLogoAsync(Guid companyId, IFormFile file)
+        {
+            var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
+            if (company == null) throw new Exception("Company not found");
+
+            if (file.Length > 100 * 1024 * 1024)
+                throw new Exception("File size exceeds 100 MB.");
+
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
+            var extension = Path.GetExtension(file.FileName).ToLowerInvariant();
+
+            if (!allowedExtensions.Contains(extension))
+                throw new Exception("Invalid file type. Allowed: jpg, jpeg, png, gif");
+
+            var uploadsFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", "uploads", "logos");
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
+
+           
+            if (!string.IsNullOrEmpty(company.LogoUrl))
+            {
+                var oldLogoPath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", company.LogoUrl.TrimStart('/'));
+                if (File.Exists(oldLogoPath))
+                {
+                    File.Delete(oldLogoPath);
+                }
+            }
+
+            var uniqueFileName = $"{Guid.NewGuid()}{extension}";
+            var filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+            using (var stream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(stream);
+            }
+
+            company.LogoUrl = $"/uploads/logos/{uniqueFileName}";
+            _unitOfWork.CompanyRepository.UpdateCompany(company);
+            await _unitOfWork.Complete();
+        }
+
+        public async Task RemoveLogoAsync(Guid companyId)
+        {
+            var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
+            if (company == null) throw new Exception("Company not found");
+
+            if (!string.IsNullOrEmpty(company.LogoUrl))
+            {
+                var filePath = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot", company.LogoUrl.TrimStart('/'));
+                if (File.Exists(filePath))
+                {
+                    File.Delete(filePath);
+                }
+
+                company.LogoUrl = null;
+                _unitOfWork.CompanyRepository.UpdateCompany(company);
+                await _unitOfWork.Complete();
+            }
+        }
+
+
     }
 }

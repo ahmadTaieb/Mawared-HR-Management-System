@@ -17,6 +17,7 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
     public DbSet<BusinessUnit> BusinessUnits { get; set; }
     public DbSet<Registration> Registrations { get; set; }
     public DbSet<Location> Locations { get; set; }
+    public DbSet<Area> Areas { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -34,14 +35,14 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
         .IsRequired();
 
         builder.Entity<Company>()
-        .HasOne(o => o.Admin) 
-        .WithMany() 
-        .HasForeignKey(o => o.AdminId) 
+        .HasOne(o => o.Admin)
+        .WithMany()
+        .HasForeignKey(o => o.AdminId)
         .OnDelete(DeleteBehavior.NoAction);
 
         builder.Entity<Document>()
             .HasOne(d => d.Company)
-            .WithMany()
+            .WithMany(c => c.Documents)
             .HasForeignKey(d => d.CompanyId)
             .OnDelete(DeleteBehavior.Cascade);
 
@@ -50,14 +51,14 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .HasOne(d => d.Company)
             .WithMany(c => c.Departments)
             .HasForeignKey(d => d.CompanyId)
-            .OnDelete(DeleteBehavior.Cascade);  
+            .OnDelete(DeleteBehavior.Cascade);
 
-        
+
         builder.Entity<Department>()
             .HasOne(d => d.ParentDepartment)
             .WithMany(d => d.SubDepartments)
             .HasForeignKey(d => d.ParentDepartmentId)
-            .OnDelete(DeleteBehavior.Restrict);  
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Entity<Department>()
             .HasOne(d => d.Manager)
@@ -67,9 +68,9 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
 
         builder.Entity<BusinessUnit>()
             .HasOne(wu => wu.Manager)
-            .WithMany()  
+            .WithMany()
             .HasForeignKey(wu => wu.ManagerId)
-            .OnDelete(DeleteBehavior.Restrict);  
+            .OnDelete(DeleteBehavior.Restrict);
 
         builder.Entity<BusinessUnit>()
             .HasOne(x => x.Company)
@@ -78,16 +79,16 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .OnDelete(DeleteBehavior.Cascade);
 
         builder.Entity<Registration>()
-            .HasOne(a => a.Company) 
+            .HasOne(a => a.Company)
             .WithMany(b => b.Registrations)
             .HasForeignKey(x => x.CompanyId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Cascade); 
 
         builder.Entity<Registration>()
             .HasOne(r => r.ParentRegistration)
             .WithMany(r => r.SubRegistrations)
             .HasForeignKey(r => r.ParentRegistrationId)
-            .OnDelete(DeleteBehavior.SetNull);
+            .OnDelete(DeleteBehavior.SetNull); 
 
 
     }

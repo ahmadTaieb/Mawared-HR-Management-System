@@ -34,6 +34,9 @@ public static class ApplicationServiceExtensions
         services.AddScoped<IRegistrationRepository, RegistrationRepository>();
         services.AddScoped<IRegistrationService, RegistrationService>();
 
+        services.AddScoped<ILocationRepository, LocationRepository>();
+        services.AddScoped<ILocationService, LocationService>();
+
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
         return services;

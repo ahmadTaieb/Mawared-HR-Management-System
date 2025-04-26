@@ -5,10 +5,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Mawared.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
-
-    public class DocumentsController : BaseApiController
+    [Route("api/[controller]")]
+    public class DocumentsController : ControllerBase
     {
         private readonly IDocumentService _documentService;
 
@@ -39,17 +38,19 @@ namespace Mawared.Controllers
             return Ok(documents);
         }
 
-        [HttpPost]
-        public async Task<IActionResult> AddDocument(DocumentDto documentDto)
+        [HttpPost("upload")]
+        [RequestSizeLimit(104_857_600)]
+        public async Task<IActionResult> UploadDocument([FromForm] DocumentDto dto)
         {
-            var document = await _documentService.AddDocumentAsync(documentDto);
-            return CreatedAtAction(nameof(GetDocumentById), new { id = document.Id }, document);
+            var document = await _documentService.UploadDocumentAsync(dto);
+            if (document is not null) return Ok(document);
+            return BadRequest();
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateDocument(Guid id, DocumentDto documentDto)
+        public async Task<IActionResult> UpdateDocument(Guid id,[FromForm] DocumentUpdateDto dto)
         {
-            var success = await _documentService.UpdateDocumentAsync(id, documentDto);
+            var success = await _documentService.UpdateDocumentAsync(id, dto);
             if (!success) return NotFound();
             return NoContent();
         }
@@ -62,5 +63,4 @@ namespace Mawared.Controllers
             return NoContent();
         }
     }
-
 }
