@@ -108,6 +108,11 @@ public class AutoMapperProfiles : Profile
         CreateMap<Registration, RegistrationDetailsDto>()
             .IncludeBase<Registration, RegistrationUpdateDto>();
 
+        CreateMap<DocumentUpdateDto, Document>()
+            .ForMember(dest => dest.Id, opt => opt.Ignore())
+            .ForMember(dest => dest.Url, opt => opt.Ignore())
+            .ForAllMembers(opts => opts.Condition((src, dest, srcMember) =>
+                srcMember != null));
 
         CreateMap<string, DateOnly>().ConvertUsing(s => DateOnly.Parse(s));
         CreateMap<DateTime, DateTime>().ConvertUsing(d => DateTime.SpecifyKind(d, DateTimeKind.Utc));

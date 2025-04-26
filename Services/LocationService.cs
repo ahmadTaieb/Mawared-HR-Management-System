@@ -15,7 +15,6 @@ namespace Mawared.Services
             _unitOfWork = unitOfWork;
             _mapper = mapper;
         }
-
         public async Task<IEnumerable<LocationDto>> GetByCompanyAsync(Guid companyId)
         {
             var company =await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
@@ -61,6 +60,7 @@ namespace Mawared.Services
             var id = await _unitOfWork.LocationRepository.AddAsync(location);
 
             await _unitOfWork.LocationRepository.AddAsync(location);
+            
             await _unitOfWork.Complete();
             return id;
         }

@@ -5,7 +5,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Mawared.Controllers
 {
-    [Route("api/[controller]")]
     [ApiController]
     [Route("api/[controller]")]
 
@@ -91,5 +90,4 @@ namespace Mawared.Controllers
             return NoContent();
         }
     }
-
 }

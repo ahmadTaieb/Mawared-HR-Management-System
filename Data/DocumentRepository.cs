@@ -5,13 +5,12 @@ using Microsoft.EntityFrameworkCore;
 namespace Mawared.Data
 {
     public class DocumentRepository : IDocumentRepository
-{
-    private readonly DataContext _context;
-
-    public DocumentRepository(DataContext context)
     {
-        _context = context;
-    }
+        private readonly DataContext _context;
+        public DocumentRepository(DataContext context)
+        {
+            _context = context;
+        }
 
         public async Task<IEnumerable<Document>> GetAllAsync()
     {
