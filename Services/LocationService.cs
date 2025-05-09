@@ -59,7 +59,7 @@ namespace Mawared.Services
             }
             var id = await _unitOfWork.LocationRepository.AddAsync(location);
 
-            await _unitOfWork.LocationRepository.AddAsync(location);
+            var id = await _unitOfWork.LocationRepository.AddAsync(location);
             
             await _unitOfWork.Complete();
             return id;

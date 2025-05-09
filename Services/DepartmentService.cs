@@ -68,6 +68,7 @@ namespace Mawared.Services
             department.UpdatedAt = DateTime.UtcNow;
 
             _mapper.Map(departmentDto, department);
+            department.UpdatedAt = DateTime.Now;
             await _unitOfWork.DepartmentRepository.UpdateAsync(department);
             return await _unitOfWork.Complete();
         }

@@ -1,13 +1,15 @@
 ﻿using Mawared.Entities;
 using Mawared.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.Tasks;
+using System;
 
 namespace Mawared.Data
 {
-    public class AreaRepository : IAreaRepository 
+    public class AreaRepository : IAreaRepository
     {
         private readonly DataContext _context;
-        public AreaRepository (DataContext context)
+        public AreaRepository(DataContext context)
         {
             _context = context;
         }
@@ -25,7 +27,7 @@ namespace Mawared.Data
 
         public async Task<Area?> GetAreaByIdAsync(Guid id)
         {
-            var area =await _context.Areas.FirstOrDefaultAsync(x => x.Id == id);
+            var area = await _context.Areas.FirstOrDefaultAsync(x => x.Id == id);
             return area;
         }
     }
