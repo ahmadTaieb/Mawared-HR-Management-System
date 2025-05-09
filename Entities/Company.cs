@@ -16,7 +16,7 @@ namespace Mawared.Entities
         public Guid AreaId { get; set; }
         public Area Area {  get; set; }
         public string ContactNumber { get; set; }
-        //public string AdminEmail { get; set; }
+        public string AdminEmail { get; set; }
         public string? PO_box { get; set; }
         public string CurrencyType { get; set; }
         public string? MedicalInsuranceProviders { get; set; }

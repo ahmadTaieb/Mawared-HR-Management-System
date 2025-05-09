@@ -13,7 +13,8 @@ public class UnitOfWork(
     ICompanyNotificationSettingsRepository companyNotificationSettingsRepository,
     IBusinessUnitRepository businessUnitRepository,
     IRegistrationRepository registrationRepository,
-    ILocationRepository locationRepository
+    ILocationRepository locationRepository,
+    IAreaRepository areaRepository
 ) : IUnitOfWork
 {
     public DataContext Context => context;
@@ -25,6 +26,7 @@ public class UnitOfWork(
     public IBusinessUnitRepository BusinessUnitRepository => businessUnitRepository;
     public IRegistrationRepository RegistrationRepository => registrationRepository;
     public ILocationRepository LocationRepository => locationRepository;
+    public IAreaRepository AreaRepository => areaRepository;
     public async Task<bool> Complete()
     {
         return await context.SaveChangesAsync() > 0;

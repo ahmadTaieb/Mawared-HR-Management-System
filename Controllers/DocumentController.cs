@@ -1,4 +1,4 @@
-﻿using Mawared.DTOs;
+﻿using Mawared.DTOs.Document;
 using Mawared.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;

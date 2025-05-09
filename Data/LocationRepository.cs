@@ -18,6 +18,7 @@ namespace Mawared.Data
             return await _context.Locations
                 .Include(l => l.Parent)
                 .Include(l => l.Manager)
+                .Include(l => l.SubLocations)
                 .FirstOrDefaultAsync(l => l.Id == id);
         }
 
@@ -25,22 +26,23 @@ namespace Mawared.Data
         {
             return await _context.Locations
                 .Where(l => l.CompanyId == companyId)
-                .Include(l => l.Children)
+                .Include(l => l.SubLocations)
                 .Include(l => l.Manager)
                 .ToListAsync();
         }
 
-        public async Task AddAsync(Location location)
+        public async Task<Guid> AddAsync(Location location)
         {
             await _context.Locations.AddAsync(location);
+            return location.Id;
         }
 
-        public void Update(Location location)
+        public async Task UpdateAsync(Location location)
         {
             _context.Entry(location).State = EntityState.Modified;
         }
 
-        public void Remove(Location location)
+        public async Task RemoveAsync(Location location)
         {
             _context.Locations.Remove(location);
         }

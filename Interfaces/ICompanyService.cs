@@ -1,12 +1,13 @@
 ﻿using Mawared.DTOs;
+using Mawared.DTOs.Company;
 
 namespace Mawared.Interfaces
 {
     public interface ICompanyService
     {
-        Task<CompanyDto> GetCompanyByIdAsync(Guid id);
-        Task<List<CompanyDto>> GetAllCompanysAsync();
-        Task<CompanyDto> CreateCompanyAsync(CompanyDto companyDto);
+        Task<CompanyResponseDto> GetCompanyByIdAsync(Guid id);
+        Task<List<CompanyResponseDto>> GetAllCompanysAsync();
+        Task<CompanyResponseDto> CreateCompanyAsync(CompanyDto companyDto);
         Task<bool> DeleteCompanyAsync(Guid id);
         Task UploadLogoAsync(Guid companyId, IFormFile file);
         Task RemoveLogoAsync(Guid companyId);

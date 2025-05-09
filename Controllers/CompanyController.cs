@@ -12,8 +12,12 @@ namespace Mawared.Controllers
         private readonly ICompanyService _companyService = companyService;
 
         [HttpPost("{id}/logo")]
-        public async Task<IActionResult> UploadLogo(Guid id, IFormFile file)
+        public async Task<IActionResult> UploadLogo(Guid id,[FromBody] IFormFile file)
         {
+            if (file == null)
+            {
+                return BadRequest("file not found");
+            }
             await _companyService.UploadLogoAsync(id, file);
             return NoContent(); 
         }
@@ -42,7 +46,7 @@ namespace Mawared.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateCompany([FromBody] CompanyDto companyDto)
         {
-            if (companyDto is null) return BadRequest("Invalid data");
+            if (companyDto is null) return BadRequest("data that you send is empty");
 
             var createdCompany = await _companyService.CreateCompanyAsync(companyDto);
             return CreatedAtAction(nameof(GetCompany), new { id = createdCompany.AdminId }, createdCompany);
@@ -51,7 +55,7 @@ namespace Mawared.Controllers
         [HttpPut("general-Info{id}")]
         public async Task<IActionResult> UpdateGeneralInformation(Guid id, [FromBody] GeneralInformationDto companyDto)
         {
-            if (companyDto is null) return BadRequest("Invalid data");
+            if (companyDto is null) return BadRequest("data that you sent is empty");
 
             var updated = await _companyService.UpdateGeneralInformationAsync(id, companyDto);
             return updated ? NoContent() : NotFound();
@@ -60,7 +64,7 @@ namespace Mawared.Controllers
         [HttpPut("contact-Info/{id}")]
         public async Task<IActionResult> UpdateContactInformation(Guid id, [FromBody] ContactInformationDto companyDto)
         {
-            if (companyDto is null) return BadRequest("Invalid data");
+            if (companyDto is null) return BadRequest("data that you send is empty");
 
             var updated = await _companyService.UpdateContactInformationAsync(id, companyDto);
             return updated ? NoContent() : NotFound();

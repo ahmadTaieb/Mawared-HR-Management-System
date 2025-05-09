@@ -6,9 +6,9 @@ namespace Mawared.Interfaces
     {
         Task<Location?> GetByIdAsync(Guid id);
         Task<IEnumerable<Location>> GetByCompanyAsync(Guid companyId);
-        Task AddAsync(Location location);
-        void Update(Location location);
-        void Remove(Location location);
+        Task<Guid> AddAsync(Location location);
+        Task UpdateAsync(Location location);
+        Task RemoveAsync(Location location);
     }
 
 }

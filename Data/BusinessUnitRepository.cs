@@ -16,9 +16,10 @@ namespace Mawared.Data
             _context = context;
         }
 
-        public async Task<IEnumerable<BusinessUnit>> GetAllAsync()
+        public async Task<IEnumerable<BusinessUnit>> GetAllAsync(Guid companyId)
         {
             return await _context.BusinessUnits
+                .Where( b => b.CompanyId == companyId)
                 .Include(b => b.Manager)
                 .ToListAsync();
         }
@@ -27,6 +28,7 @@ namespace Mawared.Data
         {
             var businessUnit = await _context.BusinessUnits
                 .Include(b => b.Manager)
+                .Include(x => x.Company)
                 .FirstOrDefaultAsync(b => b.Id == id);
 
             return businessUnit;

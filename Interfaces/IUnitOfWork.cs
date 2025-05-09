@@ -12,9 +12,9 @@ public interface IUnitOfWork
     IBusinessUnitRepository BusinessUnitRepository { get; }
     IRegistrationRepository RegistrationRepository { get; }
     ILocationRepository LocationRepository { get; }
+    IAreaRepository AreaRepository { get; }
     Task<bool> Complete();
     bool HasChanges();
-    Task<Guid?> CheckAreaIfExists(string country, string region, string city, string? addressAr, string? addressEn );
-    Task<Guid> CreateArea(Area area);
+    
 }
 

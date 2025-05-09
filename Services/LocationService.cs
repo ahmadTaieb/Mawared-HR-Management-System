@@ -27,10 +27,10 @@ namespace Mawared.Services
             return _mapper.Map<LocationDto>(location);
         }
 
-        public async Task CreateAsync(Guid companyId, CreateLocationDto dto)
+        public async Task<Guid> CreateAsync( CreateLocationDto dto)
         {
             var location = _mapper.Map<Location>(dto);
-            location.CompanyId = companyId;
+            
 
             if (dto.ParentId == null)
             {
@@ -42,11 +42,14 @@ namespace Mawared.Services
                 var parent = await _unitOfWork.LocationRepository.GetByIdAsync(dto.ParentId.Value);
                 if (parent == null) throw new Exception("Parent location not found");
                 location.Level = parent.Level + 1;
+                if (location.Level > 3)
+                    throw new BadHttpRequestException("can not add location with level more than 3");
             }
 
-            await _unitOfWork.LocationRepository.AddAsync(location);
+            var id = await _unitOfWork.LocationRepository.AddAsync(location);
             
             await _unitOfWork.Complete();
+            return id;
         }
 
         public async Task UpdateAsync(Guid id, UpdateLocationDto dto)
@@ -54,10 +57,11 @@ namespace Mawared.Services
             var location = await _unitOfWork.LocationRepository.GetByIdAsync(id);
             if (location == null) throw new Exception("Location not found");
 
-            location.Name = dto.Name;
-            location.ManagerId = dto.ManagerId;
+            _mapper.Map(dto, location); 
 
-            _unitOfWork.LocationRepository.Update(location);
+            location.UpdatedAt = DateTime.UtcNow;
+
+            await _unitOfWork.LocationRepository.UpdateAsync(location);
             await _unitOfWork.Complete();
         }
 
@@ -66,7 +70,7 @@ namespace Mawared.Services
             var location = await _unitOfWork.LocationRepository.GetByIdAsync(id);
             if (location == null) throw new Exception("Location not found");
 
-            _unitOfWork.LocationRepository.Remove(location);
+            await _unitOfWork.LocationRepository.RemoveAsync(location);
             await _unitOfWork.Complete();
         }
     }

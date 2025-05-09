@@ -6,9 +6,9 @@ namespace Mawared.Interfaces
     {
         Task<IEnumerable<DepartmentDto>> GetAllDepartmentsAsync(Guid companyId);
         Task<DepartmentDto> GetDepartmentByIdAsync(Guid id);
-        Task CreateDepartmentAsync(DepartmentDto departmentDto);
-        Task UpdateDepartmentAsync(Guid id, DepartmentDto departmentDto);
-        Task DeleteDepartmentAsync(Guid id);
+        Task<Guid> CreateDepartmentAsync(DepartmentCreateDto departmentDto);
+        Task<bool> UpdateDepartmentAsync(Guid id, DepartmentUpdateDto departmentDto);
+        Task<bool> DeleteDepartmentAsync(Guid id);
     }
 
 }

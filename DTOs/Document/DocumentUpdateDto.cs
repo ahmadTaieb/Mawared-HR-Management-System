@@ -1,4 +1,4 @@
-﻿namespace Mawared.DTOs
+﻿namespace Mawared.DTOs.Document
 {
     public class DocumentUpdateDto
     {

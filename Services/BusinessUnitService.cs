@@ -17,9 +17,9 @@ namespace Mawared.Services
             _mapper = mapper;
         }
 
-        public async Task<IEnumerable<BusinessUnitDto>> GetAllAsync()
+        public async Task<IEnumerable<BusinessUnitDto>> GetAllAsync(Guid companyId)
         {
-            var units = await _unitOfWork.BusinessUnitRepository.GetAllAsync();
+            var units = await _unitOfWork.BusinessUnitRepository.GetAllAsync(companyId);
             return _mapper.Map<IEnumerable<BusinessUnitDto>>(units);
         }
 
@@ -29,12 +29,12 @@ namespace Mawared.Services
             return _mapper.Map<BusinessUnitDto>(unit);
         }
 
-        public async Task<BusinessUnitDto> CreateAsync(BusinessUnitDto businessUnitDto)
+        public async Task<Guid> CreateAsync(BusinessUnitDto businessUnitDto)
         {
             var businessUnit = _mapper.Map<BusinessUnit>(businessUnitDto);
             await _unitOfWork.BusinessUnitRepository.AddBusinessUnitAsync(businessUnit);
             await _unitOfWork.Complete();
-            return _mapper.Map<BusinessUnitDto>(businessUnit);
+            return businessUnit.Id;
         }
 
         public async Task<bool> DeleteAsync(Guid id)
@@ -51,6 +51,7 @@ namespace Mawared.Services
             var businessUnit = await _unitOfWork.BusinessUnitRepository.GetByIdAsync(id);
             if (businessUnit == null) return false;
 
+            businessUnit.UpdatedAt = DateTime.UtcNow;
             _mapper.Map(businessUnitDto, businessUnit); 
             _unitOfWork.BusinessUnitRepository.UpdateBusinessUnit(businessUnit);
 

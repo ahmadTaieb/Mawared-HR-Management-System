@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Mawared.Data;
 using Mawared.DTOs;
+using Mawared.DTOs.Company;
 using Mawared.Entities;
 using Mawared.Interfaces;
 
@@ -11,45 +12,46 @@ namespace Mawared.Services
         private readonly IMapper _mapper = mapper;
         private readonly IUnitOfWork _unitOfWork = unitOfWork;
 
-        public async Task<CompanyDto> GetCompanyByIdAsync(Guid id)
+        public async Task<CompanyResponseDto> GetCompanyByIdAsync(Guid id)
         {
             var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
-            return company is null ? null : _mapper.Map<CompanyDto>(company);
+            return company is null ? null : _mapper.Map<CompanyResponseDto>(company);
         }
 
-        public async Task<List<CompanyDto>> GetAllCompanysAsync()
+        public async Task<List<CompanyResponseDto>> GetAllCompanysAsync()
         {
             var companys = await _unitOfWork.CompanyRepository.GetAllCompanysAsync();
-            return _mapper.Map<List<CompanyDto>>(companys);
+            return _mapper.Map<List<CompanyResponseDto>>(companys);
         }
 
-        public async Task<CompanyDto> CreateCompanyAsync(CompanyDto companyDto)
+        public async Task<CompanyResponseDto> CreateCompanyAsync(CompanyDto companyDto)
         {
             var company = _mapper.Map<Company>(companyDto);
             company.Id = Guid.NewGuid();
 
-            Guid? check =await _unitOfWork.CheckAreaIfExists(companyDto.Country, companyDto.Region, companyDto.City, companyDto.AddressAr, companyDto.AddressEn);
+            Guid? check =await _unitOfWork.AreaRepository.CheckAreaIfExists(companyDto.Area.Country, companyDto.Area.Region, companyDto.Area.City, companyDto.Area.AddressAr, companyDto.Area.AddressEn);
             if (check != null)
             {
                 company.AreaId = (Guid)check;
             }
             else
             {
-                company.AreaId =await _unitOfWork.CreateArea(new Area
+                company.AreaId =await _unitOfWork.AreaRepository.CreateArea(new Area
                 {
-                    Country = companyDto.Country,
-                    Region = companyDto.Region,
-                    City = companyDto.City,
-                    AddressAr = companyDto.AddressAr ?? null,
-                    AddressEn = companyDto.AddressEn ?? null
+                    Country = companyDto.Area.Country,
+                    Region = companyDto.Area.Region,
+                    City = companyDto.Area.City,
+                    AddressAr = companyDto.Area.AddressAr ?? null,
+                    AddressEn = companyDto.Area.AddressEn ?? null
                 });
               
             }
+            company.AdminEmail =(await _unitOfWork.UserRepository.GetUserByUsernameAsync(company.AdminEmail)).UserName;
 
             await _unitOfWork.CompanyRepository.AddCompanyAsync(company);
             await _unitOfWork.Complete();
 
-            return _mapper.Map<CompanyDto>(company);
+            return _mapper.Map<CompanyResponseDto>(company);
         }
 
         public async Task<bool> UpdateGeneralInformationAsync(Guid id, GeneralInformationDto companyDto)

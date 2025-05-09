@@ -1,8 +1,9 @@
 ﻿using AutoMapper;
 using Mawared.Data;
-using Mawared.DTOs;
+using Mawared.DTOs.Document;
 using Mawared.Entities;
 using Mawared.Interfaces;
+using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Mawared.Services
 {
@@ -71,7 +72,8 @@ namespace Mawared.Services
         public async Task<bool> UpdateDocumentAsync(Guid id, DocumentUpdateDto dto)
         {
             var document = await _unitOfWork.DocumentRepository.GetByIdAsync(id);
-            if (document == null) return false;
+            if (document == null) 
+                throw new BadHttpRequestException("document not found");
 
             if (dto.File != null && dto.File.Length > 0)
             {
@@ -129,7 +131,8 @@ namespace Mawared.Services
         public async Task<bool> DeleteDocumentAsync(Guid id)
         {
             var document = await _unitOfWork.DocumentRepository.GetByIdAsync(id);
-            if (document == null) return false;
+            if (document == null) 
+                throw new BadHttpRequestException("document not found");
 
             var fullPath = Path.Combine("wwwroot", document.Url.TrimStart('/'));
             if (File.Exists(fullPath)) File.Delete(fullPath);

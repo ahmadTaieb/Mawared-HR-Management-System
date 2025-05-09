@@ -1,20 +1,30 @@
-﻿namespace Mawared.Entities
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace Mawared.Entities
 {
     public class Department
     {
         public Guid Id { get; set; }
-        public string Name { get; set; }
+        [Required]
+        public string NameAr { get; set; }
+        [Required]
+        public string NameEn { get; set; }
+        [Required]
         public string Category { get; set; }
-        public Guid? CompanyId { get; set; }
+        [Required]
+        public Guid CompanyId { get; set; }
         public Company Company { get; set; }
 
         public Guid? ParentDepartmentId {  get; set; }
-        public Department ParentDepartment { get; set; }
+        public Department? ParentDepartment { get; set; }
 
         public Guid? ManagerId { get; set; }
-        public AppUser Manager { get; set; }
+        public AppUser? Manager { get; set; }
 
-        public ICollection<Department> SubDepartments { get; set; } = new List<Department>();
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; set; }
+
+        public ICollection<Department> SubDepartments { get; set; } =[];
 
     }
 }

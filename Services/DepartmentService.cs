@@ -28,27 +28,35 @@ namespace Mawared.Services
             return _mapper.Map<DepartmentDto>(department);
         }
 
-        public async Task CreateDepartmentAsync(DepartmentDto departmentDto)
+        public async Task<Guid> CreateDepartmentAsync(DepartmentCreateDto departmentDto)
         {
             var department = _mapper.Map<Department>(departmentDto);
             await _unitOfWork.DepartmentRepository.AddAsync(department);
+            await _unitOfWork.Complete();
+            return department.Id;
         }
 
-        public async Task UpdateDepartmentAsync(Guid id, DepartmentDto departmentDto)
+        public async Task<bool> UpdateDepartmentAsync(Guid id, DepartmentUpdateDto departmentDto)
         {
             var department = await _unitOfWork.DepartmentRepository.GetByIdAsync(id);
-            if (department == null) return;
+            if (department == null) return false;
 
             _mapper.Map(departmentDto, department);
+            department.UpdatedAt = DateTime.Now;
             await _unitOfWork.DepartmentRepository.UpdateAsync(department);
+            
+
+            return await _unitOfWork.Complete(); 
         }
 
-        public async Task DeleteDepartmentAsync(Guid id)
+        public async Task<bool> DeleteDepartmentAsync(Guid id)
         {
             var department = await _unitOfWork.DepartmentRepository.GetByIdAsync(id);
-            if (department == null) return;
+            if (department == null) return false;
 
             await _unitOfWork.DepartmentRepository.DeleteAsync(department);
+
+            return await _unitOfWork.Complete();
         }
     }
 

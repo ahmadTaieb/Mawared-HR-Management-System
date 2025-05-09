@@ -19,14 +19,23 @@ namespace Mawared.Data
                 .Where(d => d.CompanyId == companyId)
                 .Include(d => d.Manager)
                 .Include(d => d.ParentDepartment)
+                .Include(d => d.SubDepartments) 
                 .ToListAsync();
         }
 
         public async Task<Department> GetByIdAsync(Guid id)
         {
             return await _context.Departments
+                .Include(d => d.Company)
                 .Include(d => d.Manager)
                 .Include(d => d.ParentDepartment)
+                .Include(d => d.SubDepartments) 
+                .FirstOrDefaultAsync(d => d.Id == id);
+        }
+        public async Task<Department?> GetByIdWithSubDepartmentsAsync(Guid id)
+        {
+            return await _context.Departments
+                .Include(d => d.SubDepartments)
                 .FirstOrDefaultAsync(d => d.Id == id);
         }
 
@@ -39,7 +48,7 @@ namespace Mawared.Data
         public async Task UpdateAsync(Department department)
         {
 
-            _context.Entry(department).State = EntityState.Modified; 
+             _context.Entry(department).State = EntityState.Modified; 
             
         }
 

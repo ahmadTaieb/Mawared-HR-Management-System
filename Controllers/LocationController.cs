@@ -29,11 +29,11 @@ namespace Mawared.Controllers
             return location == null ? NotFound() : Ok(location);
         }
 
-        [HttpPost("company/{companyId}")]
-        public async Task<IActionResult> Create(Guid companyId, CreateLocationDto dto)
+        [HttpPost]
+        public async Task<IActionResult> Create( CreateLocationDto dto)
         {
-            await _locationService.CreateAsync(companyId, dto);
-            return NoContent();
+            var id = await _locationService.CreateAsync(dto);
+            return Ok(id);
         }
 
         [HttpPut("{id}")]

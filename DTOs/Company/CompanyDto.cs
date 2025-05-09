@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Mawared.DTOs.Area;
+using System.ComponentModel.DataAnnotations;
 
 namespace Mawared.DTOs
 {
@@ -8,25 +9,29 @@ namespace Mawared.DTOs
         [Required]
         public Guid AdminId { get; set; }
         [Required]
+        [StringLength(100)]
         public string NameAr { get; set; }
         [Required]
+        [StringLength(100)]
         public string NameEn { get; set; }
         public string? LogoUrl { get; set; }
         public string? BrandNameAr { get; set; }
+        [Phone]
         public string? BrandNameEn { get; set; }
         public string ContactNumber { get; set; }
-        public string Email { get; set; }
+        
+        [Required]
         public AreaDto Area { get; set; }
-        public string City { get; set; }
-        public string Country { get; set; }
-        public string Region { get; set; }
-        public string? AddressAr { get; set; }
-        public string? AddressEn { get; set; }
+        [RegularExpression(@"^\d{5}(?:[-\s]\d{4})?$")]
         public string? PostCode { get; set; }
+        [Required]
         public string ContantPerson { get; set; }
+        [Required]
         public string CurrencyType { get; set; }
         public string? MedicalInsuranceProviders { get; set; }
+        [Url]
         public string? WebSiteUrl { get; set; }
+        [Phone]
         public string? FaxNumber { get; set; }
     }
 }

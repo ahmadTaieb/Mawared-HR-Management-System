@@ -6,7 +6,7 @@ namespace Mawared.Interfaces
 {
     public interface IBusinessUnitRepository
     {
-        Task<IEnumerable<BusinessUnit>> GetAllAsync();
+        Task<IEnumerable<BusinessUnit>> GetAllAsync(Guid companyId);
         Task<BusinessUnit> GetByIdAsync(Guid id);
         Task AddBusinessUnitAsync(BusinessUnit businessUnit);
         void Remove(BusinessUnit businessUnit);

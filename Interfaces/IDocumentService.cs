@@ -1,4 +1,4 @@
-﻿using Mawared.DTOs;
+﻿using Mawared.DTOs.Document;
 
 namespace Mawared.Interfaces
 {
