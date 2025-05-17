@@ -21,8 +21,19 @@ namespace Mawared.Controllers
         [HttpGet("{companyId}")]
         public async Task<ActionResult<IEnumerable<DepartmentDto>>> GetByCompanyAsync(Guid companyId)
         {
-            var departments = await _departmentService.GetAllDepartmentsAsync(companyId);
-            return Ok(departments);
+            try
+            {
+                var departments = await _departmentService.GetAllDepartmentsAsync(companyId);
+                return Ok(departments);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {   
+                return BadRequest(ex.Message);
+            }  
         }
 
         [HttpGet("details/{id}")]
@@ -35,15 +46,37 @@ namespace Mawared.Controllers
         [HttpPost]
         public async Task<IActionResult> CreateAsync([FromBody]DepartmentCreateDto departmentDto)
         {
-            var id = await _departmentService.CreateDepartmentAsync(departmentDto);
-            return Ok(id);
+            try
+            {
+                var id = await _departmentService.CreateDepartmentAsync(departmentDto);
+                return Ok(id);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {   
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpPut("{id}")]
         public async Task<IActionResult> UpdateAsync(Guid id,[FromBody] DepartmentUpdateDto departmentDto)
         {
-            var success = await _departmentService.UpdateDepartmentAsync(id, departmentDto);
-            return success ? NoContent() : NotFound();
+            try
+            {
+                var success = await _departmentService.UpdateDepartmentAsync(id, departmentDto);
+                return success ? NoContent() : NotFound();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            } 
         }
 
         [HttpDelete("{id}")]

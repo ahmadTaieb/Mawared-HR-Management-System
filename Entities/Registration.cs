@@ -1,23 +1,35 @@
 ﻿using System;
+using System.ComponentModel.DataAnnotations;
 
 namespace Mawared.Entities
 {
     public class Registration
     {
         public Guid Id { get; set; }
+        [Required]
         public Guid CompanyId { get; set; }
         public Company Company { get; set; }
-
+        [Required]
+        [MinLength(10)]
+        [RegularExpression(@"^\d+$")]
         public string CommercialRegistrationNumber { get; set; }
-        public string CommercialRegistrationName { get; set; }
+        [Required]
+        public string CommercialRegistrationNameAr { get; set; }
+        public string? CommercialRegistrationNameEn { get; set; }
+        [Required]
         public OrgType OrganizationType { get; set; }
+        [Required]
         public int Prefix {  get; set; }
+        [Required]
         public string OrgNoInMinistryOfLabour {  get; set; }
+        [Required]
         public string GOSISubscriptionNumber { get; set; }
 
         public Guid? ParentRegistrationId { get; set; }
-        public Registration ParentRegistration { get; set; }
-        public ICollection<Registration> SubRegistrations { get; set; } = new List<Registration>();
+        public Registration? ParentRegistration { get; set; }
+        public ICollection<Registration> SubRegistrations { get; set; } =[];
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; set; }
 
     }
     public enum OrgType

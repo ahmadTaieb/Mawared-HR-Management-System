@@ -1,6 +1,5 @@
 ﻿using Mawared.DTOs;
 using Mawared.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Mawared.Controllers
@@ -12,21 +11,22 @@ namespace Mawared.Controllers
         private readonly ICompanyService _companyService = companyService;
 
         [HttpPost("{id}/logo")]
-        public async Task<IActionResult> UploadLogo(Guid id,[FromBody] IFormFile file)
+        public async Task<IActionResult> UploadLogo(Guid id, [FromBody] IFormFile file)
         {
             if (file == null)
             {
-                return BadRequest("file not found");
+                return BadRequest("File not found");
             }
-            await _companyService.UploadLogoAsync(id, file);
-            return NoContent(); 
+
+            var result = await _companyService.UploadLogoAsync(id, file);
+            return result ? NoContent() : NotFound("Company not found");
         }
 
         [HttpDelete("{id}/logo")]
         public async Task<IActionResult> RemoveLogo(Guid id)
         {
-            await _companyService.RemoveLogoAsync(id);
-            return NoContent();
+            var result = await _companyService.RemoveLogoAsync(id);
+            return result ? NoContent() : NotFound("company Not found");
         }
 
         [HttpGet("{id}")]
@@ -47,9 +47,15 @@ namespace Mawared.Controllers
         public async Task<IActionResult> CreateCompany([FromBody] CompanyDto companyDto)
         {
             if (companyDto is null) return BadRequest("data that you send is empty");
-
-            var createdCompany = await _companyService.CreateCompanyAsync(companyDto);
-            return CreatedAtAction(nameof(GetCompany), new { id = createdCompany.AdminId }, createdCompany);
+            try
+            {
+                var createdCompany = await _companyService.CreateCompanyAsync(companyDto);
+                return Ok(createdCompany);
+            }catch (KeyNotFoundException ex) 
+            {
+                return NotFound(ex.Message);
+            }
+            
         }
 
         [HttpPut("general-Info{id}")]

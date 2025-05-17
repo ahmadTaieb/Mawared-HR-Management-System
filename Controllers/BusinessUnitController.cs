@@ -1,4 +1,4 @@
-﻿using Mawared.DTOs;
+﻿using Mawared.DTOs.BusinessUnit;
 using Mawared.Interfaces;
 using Mawared.Services;
 using Microsoft.AspNetCore.Http;
@@ -19,14 +19,25 @@ namespace Mawared.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<BusinessUnitDto>>> GetAll(Guid companyId)
+        public async Task<IActionResult> GetAllAsync(Guid companyId)
         {
-            var businessUnits =await _businessUnitService.GetAllAsync(companyId);
-            return businessUnits != null ? Ok(businessUnits) : NotFound();
+            try
+            {
+                var businessUnits = await _businessUnitService.GetAllAsync(companyId);
+                return businessUnits != null ? Ok(businessUnits) : NotFound();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<BusinessUnitDto>> GetById(Guid id)
+        public async Task<IActionResult> GetByIdAsync(Guid id)
         {
             var unit = await _businessUnitService.GetByIdAsync(id);
             return unit != null ? Ok(unit) :  NotFound();
@@ -34,24 +45,47 @@ namespace Mawared.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<BusinessUnitDto>> Create([FromBody]BusinessUnitDto dto)
+        public async Task<IActionResult> CreateAsync([FromBody]BusinessUnitCreateDto dto)
         {
-            var unit = await _businessUnitService.CreateAsync(dto);
-            return Ok(unit);
+            try
+            {
+                var unit = await _businessUnitService.CreateAsync(dto);
+                return Ok(unit);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<IActionResult> DeleteAsync(Guid id)
         {
             var success = await _businessUnitService.DeleteAsync(id);
             return success ? NoContent() : NotFound();
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateAsync(Guid id, [FromBody] BusinessUnitDto businessUnitDto)
+        [HttpPut]
+        public async Task<IActionResult> UpdateAsync( [FromBody] BusinessUnitUpdateDto businessUnitDto)
         {
-            var success = await _businessUnitService.UpdateBusinessUnitAsync(id, businessUnitDto);
-            return success ? NoContent() : NotFound();
+            try
+            {
+                var success = await _businessUnitService.UpdateBusinessUnitAsync(businessUnitDto);
+                return success ? NoContent() : NotFound();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
     }
 

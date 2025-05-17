@@ -15,22 +15,33 @@ namespace Mawared.Data
 
         public async Task<IEnumerable<Registration>> GetAllAsync()
         {
-            return await _context.Registrations.Include(r => r.Company).ToListAsync();
+            return await _context.Registrations
+                .IgnoreAutoIncludes()
+                .ToListAsync();
         }
 
         public async Task<Registration?> GetByIdAsync(Guid id)
         {
-            return await _context.Registrations.Include(r => r.Company).FirstOrDefaultAsync(r => r.Id == id);
+            return await _context.Registrations
+                .Include(x => x.ParentRegistration)
+                .IgnoreAutoIncludes()
+                .FirstOrDefaultAsync(r => r.Id == id);
         }
 
         public async Task<IEnumerable<Registration>> GetByCompanyIdAsync(Guid companyId)
         {
-            return await _context.Registrations.Where(r => r.CompanyId == companyId).Include(r => r.Company).ToListAsync();
+            return await _context.Registrations
+                .Where(r => r.CompanyId == companyId)
+                .IgnoreAutoIncludes()
+                .IgnoreQueryFilters()
+                .Include(x => x.ParentRegistration)
+                .ToListAsync();
         }
 
-        public async Task AddAsync(Registration registration)
+        public async Task<Guid> AddAsync(Registration registration)
         {
-            await _context.Registrations.AddAsync(registration);
+            var x = await _context.Registrations.AddAsync(registration);
+           return x.Entity.Id;
         }
 
         public async Task Update(Registration registration)

@@ -9,8 +9,8 @@ namespace Mawared.Interfaces
         Task<List<CompanyResponseDto>> GetAllCompanysAsync();
         Task<CompanyResponseDto> CreateCompanyAsync(CompanyDto companyDto);
         Task<bool> DeleteCompanyAsync(Guid id);
-        Task UploadLogoAsync(Guid companyId, IFormFile file);
-        Task RemoveLogoAsync(Guid companyId);
+        Task<bool> UploadLogoAsync(Guid companyId, IFormFile file);
+        Task<bool> RemoveLogoAsync(Guid companyId);
         Task<bool> UpdateContactInformationAsync(Guid id, ContactInformationDto companyDto);
         Task<bool> UpdateGeneralInformationAsync(Guid id, GeneralInformationDto companyDto);
     }

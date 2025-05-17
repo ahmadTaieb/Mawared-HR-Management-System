@@ -17,6 +17,12 @@ namespace Mawared.Services
         }
         public async Task<IEnumerable<LocationDto>> GetByCompanyAsync(Guid companyId)
         {
+            var company =await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
+            if (company == null)
+            {   
+                throw new KeyNotFoundException($"company with id {companyId} not found");
+            }
+
             var locations = await _unitOfWork.LocationRepository.GetByCompanyAsync(companyId);
             return _mapper.Map<IEnumerable<LocationDto>>(locations);
         }
@@ -35,17 +41,21 @@ namespace Mawared.Services
             if (dto.ParentId == null)
             {
                 location.Level = 1;
-                location.ManagerId = null;
+                location.ManagerId = dto.ManagerId;
             }
             else
             {
                 var parent = await _unitOfWork.LocationRepository.GetByIdAsync(dto.ParentId.Value);
-                if (parent == null) throw new Exception("Parent location not found");
+                if (parent == null) throw new KeyNotFoundException("Parent location not found");
                 location.Level = parent.Level + 1;
                 if (location.Level > 3)
                     throw new BadHttpRequestException("can not add location with level more than 3");
             }
-
+            if(dto.ManagerId != null)
+            {
+                var manager = await _unitOfWork.UserRepository.GetUserByIdAsync(dto.ManagerId);
+                if (manager == null) throw new KeyNotFoundException($"manager with id {dto.ManagerId} not found");
+            }
             var id = await _unitOfWork.LocationRepository.AddAsync(location);
             
             await _unitOfWork.Complete();
@@ -55,9 +65,21 @@ namespace Mawared.Services
         public async Task UpdateAsync(Guid id, UpdateLocationDto dto)
         {
             var location = await _unitOfWork.LocationRepository.GetByIdAsync(id);
-            if (location == null) throw new Exception("Location not found");
+            if (location == null) throw new KeyNotFoundException($"Location with id {id} not found");
 
-            _mapper.Map(dto, location); 
+            if (!string.IsNullOrWhiteSpace(dto.NameAr)) location.NameAr = dto.NameAr;
+            if (!string.IsNullOrWhiteSpace(dto.NameEn)) location.NameEn = dto.NameEn;
+            if (dto.ManagerId.HasValue) location.ManagerId = dto.ManagerId;
+            if (dto.ParentId.HasValue)
+            {
+                var parent = await _unitOfWork.LocationRepository.GetByIdAsync(dto.ParentId.Value);
+                if (parent == null) throw new KeyNotFoundException($"Parent location with id {dto.ParentId} not found");
+                location.ParentId = parent.Id;
+                location.Level = parent.Level + 1;
+
+                if (location.Level > 3)
+                    throw new BadHttpRequestException("can not set level more than 3");
+            }
 
             location.UpdatedAt = DateTime.UtcNow;
 
@@ -65,10 +87,11 @@ namespace Mawared.Services
             await _unitOfWork.Complete();
         }
 
+
         public async Task DeleteAsync(Guid id)
         {
             var location = await _unitOfWork.LocationRepository.GetByIdAsync(id);
-            if (location == null) throw new Exception("Location not found");
+            if (location == null) throw new KeyNotFoundException("Location not found");
 
             await _unitOfWork.LocationRepository.RemoveAsync(location);
             await _unitOfWork.Complete();

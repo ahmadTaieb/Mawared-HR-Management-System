@@ -17,37 +17,84 @@ namespace Mawared.Controllers
         }
 
         [HttpGet("company/{companyId}")]
-        public async Task<ActionResult<IEnumerable<LocationDto>>> GetByCompany(Guid companyId)
+        public async Task<ActionResult<IEnumerable<LocationDto>>> GetByCompanyAsync(Guid companyId)
         {
-            return Ok(await _locationService.GetByCompanyAsync(companyId));
+            try
+            {
+                return Ok(await _locationService.GetByCompanyAsync(companyId));
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<LocationDto>> GetById(Guid id)
+        public async Task<ActionResult<LocationDto>> GetByIdAsync(Guid id)
         {
             var location = await _locationService.GetByIdAsync(id);
             return location == null ? NotFound() : Ok(location);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create( CreateLocationDto dto)
+        public async Task<IActionResult> CreateAsync( CreateLocationDto dto)
         {
-            var id = await _locationService.CreateAsync(dto);
-            return Ok(id);
+            try
+            {
+                var id = await _locationService.CreateAsync(dto);
+                return Ok(id);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, UpdateLocationDto dto)
+        public async Task<IActionResult> UpdateAsync(Guid id, UpdateLocationDto dto)
         {
-            await _locationService.UpdateAsync(id, dto);
-            return NoContent();
+            try
+            {
+                await _locationService.UpdateAsync(id, dto);
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<IActionResult> DeleteAsync(Guid id)
         {
-            await _locationService.DeleteAsync(id);
-            return NoContent();
+            try
+            {
+                await _locationService.DeleteAsync(id);
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+            
         }
     }
 

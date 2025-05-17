@@ -1,14 +1,14 @@
-﻿using Mawared.DTOs;
+﻿using Mawared.DTOs.Registration;
 
 namespace Mawared.Interfaces
 {
     public interface IRegistrationService
     {
-        Task<IEnumerable<RegistrationDto>> GetAllRegistrationsAsync();
-        Task<RegistrationDto?> GetRegistrationByIdAsync(Guid id);
-        Task<IEnumerable<RegistrationDto>> GetRegistrationsByCompanyIdAsync(Guid companyId);
-        Task<bool> CreateRegistrationAsync(RegistrationDto registrationDto);
-        Task<bool> UpdateRegistrationAsync(Guid id, RegistrationDto registrationDto);
+        Task<IEnumerable<RegistrationDetailsDto>> GetAllRegistrationsAsync();
+        Task<RegistrationDetailsDto?> GetRegistrationByIdAsync(Guid id);
+        Task<IEnumerable<RegistrationDetailsDto>> GetRegistrationsByCompanyIdAsync(Guid companyId);
+        Task<Guid> CreateRegistrationAsync(RegistrationCreateDto registrationDto);
+        Task<bool> UpdateRegistrationAsync(RegistrationUpdateDto registrationDto);
         Task<bool> DeleteRegistrationAsync(Guid id);
     }
 

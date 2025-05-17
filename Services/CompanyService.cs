@@ -26,6 +26,12 @@ namespace Mawared.Services
 
         public async Task<CompanyResponseDto> CreateCompanyAsync(CompanyDto companyDto)
         {
+            var isAdminExists =await _unitOfWork.UserRepository.GetUserByIdAsync(companyDto.AdminId);
+            if (isAdminExists == null)
+            {
+                throw new KeyNotFoundException("admin not found");
+            }
+            
             var company = _mapper.Map<Company>(companyDto);
             company.Id = Guid.NewGuid();
 
@@ -54,24 +60,59 @@ namespace Mawared.Services
             return _mapper.Map<CompanyResponseDto>(company);
         }
 
-        public async Task<bool> UpdateGeneralInformationAsync(Guid id, GeneralInformationDto companyDto)
+        public async Task<bool> UpdateGeneralInformationAsync(Guid id, GeneralInformationDto dto)
         {
-            var existingOrg = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
-            if (existingOrg is null) return false;
+            var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
+            if (company is null) return false;
 
-            _mapper.Map(companyDto, existingOrg);
-            _unitOfWork.CompanyRepository.UpdateCompany(existingOrg);
+            if (!string.IsNullOrEmpty(dto.NameAr)) company.NameAr = dto.NameAr;
+            if (!string.IsNullOrEmpty(dto.NameEn)) company.NameEn = dto.NameEn;
+            if (!string.IsNullOrEmpty(dto.BrandNameEn)) company.BrandNameEn = dto.BrandNameEn;
+            if (!string.IsNullOrEmpty(dto.BrandNameAr)) company.BrandNameAr = dto.BrandNameAr;
+            if (!string.IsNullOrEmpty(dto.MedicalInsuranceProviders)) company.MedicalInsuranceProviders = dto.MedicalInsuranceProviders;
+            if (!string.IsNullOrEmpty(dto.CurrencyType)) company.CurrencyType = dto.CurrencyType;
+
+            var area = await _unitOfWork.AreaRepository.GetAreaByIdAsync(id);
+
+            Guid? check = await _unitOfWork.AreaRepository.CheckAreaIfExists(dto.Country ?? company.Area.Country, dto.Region ?? company.Area.Region, dto.City ?? company.Area.City, dto.AddressAr ?? company.Area.AddressAr, dto.AddressEn ?? company.Area.AddressEn);
+            if (check != null)
+            {
+                company.AreaId = (Guid)check;
+            }
+            else
+            {
+                company.AreaId = await _unitOfWork.AreaRepository.CreateArea(new Area
+                {
+                    Country = dto.Country,
+                    Region = dto.Region,
+                    City = dto.City,
+                    AddressAr = dto.AddressAr ?? null,
+                    AddressEn = dto.AddressEn ?? null
+                });
+
+            }
+            
+            _unitOfWork.CompanyRepository.UpdateCompany(company);
             return await _unitOfWork.Complete();
         }
-        public async Task<bool> UpdateContactInformationAsync(Guid id, ContactInformationDto companyDto)
-        {
-            var existingOrg = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
-            if (existingOrg is null) return false;
 
-            _mapper.Map(companyDto, existingOrg);
-            _unitOfWork.CompanyRepository.UpdateCompany(existingOrg);
+        public async Task<bool> UpdateContactInformationAsync(Guid id, ContactInformationDto dto)
+        {
+            var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(id);
+            if (company is null) return false;
+
+            if (!string.IsNullOrEmpty(dto.ContactNumber)) company.ContactNumber = dto.ContactNumber;
+            if (!string.IsNullOrEmpty(dto.Email)) company.Admin.Email = dto.Email;
+            if (!string.IsNullOrEmpty(dto.WebSiteUrl)) company.WebSiteUrl = dto.WebSiteUrl;
+            if (!string.IsNullOrEmpty(dto.FaxNumber)) company.FaxNumber = dto.FaxNumber;
+            if (!string.IsNullOrEmpty(dto.PostalCode)) company.PostalCode = dto.PostalCode;
+            if (!string.IsNullOrEmpty(dto.PO_box)) company.PO_box = dto.PO_box;
+            if (!string.IsNullOrEmpty(dto.ContactPerson)) company.Admin.KnownAs = dto.ContactPerson;
+
+            _unitOfWork.CompanyRepository.UpdateCompany(company);
             return await _unitOfWork.Complete();
         }
+
 
 
         public async Task<bool> DeleteCompanyAsync(Guid id)
@@ -82,10 +123,10 @@ namespace Mawared.Services
             _unitOfWork.CompanyRepository.DeleteCompany(company);
             return await _unitOfWork.Complete();
         }
-        public async Task UploadLogoAsync(Guid companyId, IFormFile file)
+        public async Task<bool> UploadLogoAsync(Guid companyId, IFormFile file)
         {
             var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
-            if (company == null) throw new Exception("Company not found");
+            if (company == null) return false;
 
             if (file.Length > 100 * 1024 * 1024)
                 throw new Exception("File size exceeds 100 MB.");
@@ -120,13 +161,13 @@ namespace Mawared.Services
 
             company.LogoUrl = $"/uploads/logos/{uniqueFileName}";
             _unitOfWork.CompanyRepository.UpdateCompany(company);
-            await _unitOfWork.Complete();
+            return await _unitOfWork.Complete();
         }
 
-        public async Task RemoveLogoAsync(Guid companyId)
+        public async Task<bool> RemoveLogoAsync(Guid companyId)
         {
             var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
-            if (company == null) throw new Exception("Company not found");
+            if (company == null) return false;
 
             if (!string.IsNullOrEmpty(company.LogoUrl))
             {
@@ -138,8 +179,9 @@ namespace Mawared.Services
 
                 company.LogoUrl = null;
                 _unitOfWork.CompanyRepository.UpdateCompany(company);
-                await _unitOfWork.Complete();
+                
             }
+            return await _unitOfWork.Complete();
         }
 
 

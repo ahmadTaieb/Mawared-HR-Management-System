@@ -1,5 +1,6 @@
 ﻿using Mawared.Entities;
 using Mawared.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace Mawared.Data
 {
@@ -20,6 +21,12 @@ namespace Mawared.Data
         {
             var area = _context.Areas.FirstOrDefault(x => x.Country == country && x.City == city && x.Region == region && x.AddressEn == addressEn && x.AddressAr == addressAr);
             return area?.Id;
+        }
+
+        public async Task<Area?> GetAreaByIdAsync(Guid id)
+        {
+            var area =await _context.Areas.FirstOrDefaultAsync(x => x.Id == id);
+            return area;
         }
     }
 }

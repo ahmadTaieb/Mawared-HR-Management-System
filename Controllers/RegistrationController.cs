@@ -1,4 +1,4 @@
-﻿using Mawared.DTOs;
+﻿using Mawared.DTOs.Registration;
 using Mawared.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -18,13 +18,24 @@ namespace Mawared.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<RegistrationDto>>> GetAll()
+        public async Task<ActionResult<IEnumerable<RegistrationDetailsDto>>> GetAllAsync(Guid CompanyId)
         {
-            return Ok(await _registrationService.GetAllRegistrationsAsync());
+            try
+            {
+                return Ok(await _registrationService.GetRegistrationsByCompanyIdAsync(CompanyId));
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "An unexpected error occurred.");
+            }
         }
 
         [HttpGet("{id}")]
-        public async Task<ActionResult<RegistrationDto>> GetById(Guid id)
+        public async Task<ActionResult<RegistrationDetailsDto>> GetByIdAsync(Guid id)
         {
             var registration = await _registrationService.GetRegistrationByIdAsync(id);
             if (registration == null) return NotFound();
@@ -32,23 +43,34 @@ namespace Mawared.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(RegistrationDto registrationDto)
+        public async Task<IActionResult> CreateAsync(RegistrationCreateDto registrationDto)
         {
-            var success = await _registrationService.CreateRegistrationAsync(registrationDto);
-            if (!success) return BadRequest("Failed to create registration.");
-            return Ok();
+            try
+            {
+                var registrationId = await _registrationService.CreateRegistrationAsync(registrationDto);
+                return Ok(registrationId);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, "An unexpected error occurred.");
+            }
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, RegistrationDto registrationDto)
+
+        [HttpPut]
+        public async Task<IActionResult> UpdateAsync( RegistrationUpdateDto registrationDto)
         {
-            var success = await _registrationService.UpdateRegistrationAsync(id, registrationDto);
+            var success = await _registrationService.UpdateRegistrationAsync( registrationDto);
             if (!success) return NotFound();
             return Ok();
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
+        public async Task<IActionResult> DeleteAsync(Guid id)
         {
             var success = await _registrationService.DeleteRegistrationAsync(id);
             if (!success) return NotFound();

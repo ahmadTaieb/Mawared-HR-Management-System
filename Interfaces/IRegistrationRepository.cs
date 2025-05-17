@@ -7,7 +7,7 @@ namespace Mawared.Interfaces
         Task<IEnumerable<Registration>> GetAllAsync();
         Task<Registration?> GetByIdAsync(Guid id);
         Task<IEnumerable<Registration>> GetByCompanyIdAsync(Guid companyId);
-        Task AddAsync(Registration registration);
+        Task<Guid> AddAsync(Registration registration);
         Task Update(Registration registration);
         Task Remove(Registration registration);
     }

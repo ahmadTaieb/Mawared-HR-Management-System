@@ -1,15 +1,15 @@
-﻿using Mawared.DTOs;
+﻿using Mawared.DTOs.BusinessUnit;
 using Mawared.Entities;
 
 namespace Mawared.Interfaces
 {
     public interface IBusinessUnitService
     {
-        Task<IEnumerable<BusinessUnitDto>> GetAllAsync(Guid companyId);
-        Task<BusinessUnitDto> GetByIdAsync(Guid id);
-        Task<Guid> CreateAsync(BusinessUnitDto businessUnitDto);
+        Task<IEnumerable<BusinessUnitResponseDto>> GetAllAsync(Guid companyId);
+        Task<BusinessUnitResponseDto> GetByIdAsync(Guid id);
+        Task<Guid> CreateAsync(BusinessUnitCreateDto businessUnitDto);
         Task<bool> DeleteAsync(Guid id);
-        Task<bool> UpdateBusinessUnitAsync(Guid id, BusinessUnitDto businessUnitDto);
+        Task<bool> UpdateBusinessUnitAsync( BusinessUnitUpdateDto businessUnitDto);
     }
 
 

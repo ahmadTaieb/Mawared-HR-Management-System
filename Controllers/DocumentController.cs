@@ -7,6 +7,7 @@ namespace Mawared.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
+
     public class DocumentsController : ControllerBase
     {
         private readonly IDocumentService _documentService;
@@ -39,28 +40,55 @@ namespace Mawared.Controllers
         }
 
         [HttpPost("upload")]
-        [RequestSizeLimit(104_857_600)]
-        public async Task<IActionResult> UploadDocument([FromForm] DocumentDto dto)
+        [RequestSizeLimit(104_857_600)] // 100 MB
+        public async Task<IActionResult> UploadDocument([FromForm] DocumentCreateDto dto)
         {
-            var document = await _documentService.UploadDocumentAsync(dto);
-            if (document is not null) return Ok(document);
-            return BadRequest();
+            try
+            {
+                var document = await _documentService.UploadDocumentAsync(dto);
+                if (document == null) return BadRequest("Invalid data or file");
+
+                return Ok(document);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> UpdateDocument(Guid id,[FromForm] DocumentUpdateDto dto)
+        public async Task<IActionResult> UpdateDocument(Guid id, [FromForm] DocumentUpdateDto dto)
         {
-            var success = await _documentService.UpdateDocumentAsync(id, dto);
-            if (!success) return NotFound();
-            return NoContent();
+            try
+            {
+                var updated = await _documentService.UpdateDocumentAsync(id, dto);
+                if (!updated) return NotFound();
+
+                return NoContent();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }
+            catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteDocument(Guid id)
         {
-            var success = await _documentService.DeleteDocumentAsync(id);
-            if (!success) return NotFound();
+            var deleted = await _documentService.DeleteDocumentAsync(id);
+            if (!deleted) return NotFound();
+
             return NoContent();
         }
     }
+
 }
