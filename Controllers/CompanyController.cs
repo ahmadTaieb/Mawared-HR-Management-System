@@ -1,6 +1,5 @@
 ﻿using Mawared.DTOs;
 using Mawared.Interfaces;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Mawared.Controllers

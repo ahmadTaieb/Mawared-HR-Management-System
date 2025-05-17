@@ -81,8 +81,8 @@ namespace Mawared.Services
         await _unitOfWork.DocumentRepository.AddAsync(document);
             await _unitOfWork.Complete();
 
-            return _mapper.Map<DocumentDto>(document);
-        }
+        return _mapper.Map<DocumentDto>(document);
+    }
 
     public async Task<bool> UpdateDocumentAsync(Guid id, DocumentUpdateDto dto)
     {
@@ -117,45 +117,39 @@ namespace Mawared.Services
             return await _unitOfWork.Complete();
         }
 
-        private async Task<string> UploadNewFile(IFormFile file)
-        {
-            var validExtensions = new[] { ".pdf", ".docx", ".jpg", ".png" };
-            var fileExtension = Path.GetExtension(file.FileName).ToLower();
+    public async Task<bool> DeleteDocumentAsync(Guid id)
+    {
+        var document = await _unitOfWork.DocumentRepository.GetByIdAsync(id);
+        if (document == null)
+            return false;
 
-            if (!validExtensions.Contains(fileExtension))
-                throw new ArgumentException("Invalid file type");
+        DeleteOldFile(document.Url);
 
-            var folderPath = Path.Combine("wwwroot", "uploads", "documents");
-            Directory.CreateDirectory(folderPath);
+        _unitOfWork.DocumentRepository.Delete(document);
+        await _unitOfWork.Complete();
+        return true;
+    }
 
-            var fileName = $"{Guid.NewGuid()}{fileExtension}";
-            var filePath = Path.Combine(folderPath, fileName);
+    private async Task<string> UploadNewFile(IFormFile file)
+    {
+        var fileExtension = Path.GetExtension(file.FileName).ToLower();
+        var fileName = $"{Guid.NewGuid()}{fileExtension}";
+        var folderPath = Path.Combine("wwwroot", "uploads", "documents");
+        var filePath = Path.Combine(folderPath, fileName);
 
-            await using var stream = new FileStream(filePath, FileMode.Create);
-            await file.CopyToAsync(stream);
+        Directory.CreateDirectory(folderPath);
+        await using var stream = new FileStream(filePath, FileMode.Create);
+        await file.CopyToAsync(stream);
 
-            return fileName;
-        }
+        return fileName;
+    }
 
-        private void DeleteOldFile(string relativeUrl)
-        {
-            if (string.IsNullOrEmpty(relativeUrl)) return;
+    private void DeleteOldFile(string relativeUrl)
+    {
+        if (string.IsNullOrEmpty(relativeUrl)) return;
 
-            try
-            {
-                var oldFilePath = Path.Combine("wwwroot", relativeUrl.TrimStart('/'));
-                if (File.Exists(oldFilePath))
-                {
-                    File.Delete(oldFilePath);
-                }
-            }
-            catch (Exception ex)
-            {
- 
-            }
-        }
-
-        public async Task<bool> DeleteDocumentAsync(Guid id)
+        var filePath = Path.Combine("wwwroot", relativeUrl.TrimStart('/'));
+        if (File.Exists(filePath))
         {
         var document = await _unitOfWork.DocumentRepository.GetByIdAsync(id);
         if (document == null)
