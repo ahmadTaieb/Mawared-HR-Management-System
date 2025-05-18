@@ -2,7 +2,7 @@
 
 namespace Mawared.Entities;
 
-public class AppUser : IdentityUser<int>
+public class AppUser : IdentityUser<Guid>
 {
     public DateOnly DateOfBirth { get; set; }
     public required string KnownAs { get; set; }

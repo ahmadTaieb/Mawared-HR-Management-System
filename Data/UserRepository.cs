@@ -50,7 +50,7 @@ public class UserRepository(DataContext context, IMapper mapper) : IUserReposito
 
     }
 
-    public async Task<AppUser?> GetUserByIdAsync(int id)
+    public async Task<AppUser?> GetUserByIdAsync(Guid? id)
     {
         return await context.Users.FindAsync(id);
     }
