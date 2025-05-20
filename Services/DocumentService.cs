@@ -87,10 +87,10 @@ public class DocumentService : IDocumentService
         if (document == null)
             return false;
 
-        var company = _unitOfWork.CompanyRepository.GetCompanyByIdAsync(dto.CompanyId);
+        var company = _unitOfWork.CompanyRepository.GetCompanyByIdAsync(document.CompanyId);
         if (company == null)
         {
-            throw new KeyNotFoundException($"company with id {dto.CompanyId} not found");
+            throw new KeyNotFoundException($"company with id {document.CompanyId} not found");
         }
 
 
