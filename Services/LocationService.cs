@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Mawared.DTOs;
 using Mawared.Entities;
+using Mawared.Helpers.Interfaces;
 using Mawared.Interfaces;
 
 namespace Mawared.Services
@@ -9,11 +10,13 @@ namespace Mawared.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
+        private readonly IDuplicateChecker _duplicateChecker;
 
-        public LocationService(IUnitOfWork unitOfWork, IMapper mapper)
+        public LocationService(IUnitOfWork unitOfWork, IMapper mapper,IDuplicateChecker duplicateChecker)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _duplicateChecker = duplicateChecker;
         }
         public async Task<IEnumerable<LocationDto>> GetByCompanyAsync(Guid companyId)
         {
@@ -36,7 +39,20 @@ namespace Mawared.Services
         public async Task<Guid> CreateAsync( CreateLocationDto dto)
         {
             var location = _mapper.Map<Location>(dto);
-            
+
+            var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(dto.CompanyId);
+            if (company == null)
+            {
+                throw new KeyNotFoundException($"company with id {dto.CompanyId} not found");
+            }
+
+            bool isDuplicate = await _duplicateChecker.IsDuplicateAsync<Location>(location);
+
+            if (isDuplicate)
+            {
+                throw new InvalidOperationException("there is a location with the same name in this company");
+            }
+
 
             if (dto.ParentId == null)
             {

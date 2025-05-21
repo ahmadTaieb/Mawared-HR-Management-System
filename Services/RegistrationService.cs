@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using Mawared.DTOs;
 using Mawared.DTOs.Registration;
 using Mawared.Entities;
+using Mawared.Helpers.Interfaces;
 using Mawared.Interfaces;
 using Microsoft.AspNetCore.Http.HttpResults;
 
@@ -10,11 +12,12 @@ namespace Mawared.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
-        public RegistrationService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly IDuplicateChecker _duplicateChecker;
+        public RegistrationService(IUnitOfWork unitOfWork, IMapper mapper,IDuplicateChecker duplicateChecker)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _duplicateChecker = duplicateChecker;
         }
 
         public async Task<IEnumerable<RegistrationDetailsDto>> GetAllRegistrationsAsync()
@@ -51,6 +54,13 @@ namespace Mawared.Services
             }
 
             var registration = _mapper.Map<Registration>(registrationDto);
+
+            bool isDuplicate = await _duplicateChecker.IsDuplicateAsync<Registration>(registration);
+
+            if (isDuplicate)
+                throw new InvalidOperationException("there is a registration exists in this company with the same name.");
+
+
             var id = await _unitOfWork.RegistrationRepository.AddAsync(registration);
             await _unitOfWork.Complete();
 
@@ -66,11 +76,11 @@ namespace Mawared.Services
             if (registrationDto.CommercialRegistrationNumber != null)
                 registration.CommercialRegistrationNumber = registrationDto.CommercialRegistrationNumber;
 
-            if (registrationDto.CommercialRegistrationNameAr != null)
-                registration.CommercialRegistrationNameAr = registrationDto.CommercialRegistrationNameAr;
+            if (registrationDto.NameAr != null)
+                registration.NameAr = registrationDto.NameAr;
 
-            if (registrationDto.CommercialRegistrationNameEn != null)
-                registration.CommercialRegistrationNameEn = registrationDto.CommercialRegistrationNameEn;
+            if (registrationDto.NameEn != null)
+                registration.NameEn = registrationDto.NameEn;
 
             if (registrationDto.OrganizationType.HasValue)
                 registration.OrganizationType = registrationDto.OrganizationType.Value;

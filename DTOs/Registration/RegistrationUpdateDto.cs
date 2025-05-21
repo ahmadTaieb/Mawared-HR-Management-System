@@ -12,8 +12,8 @@ namespace Mawared.DTOs.Registration
         [RegularExpression(@"^\d+$")]
         public string? CommercialRegistrationNumber { get; set; }
 
-        public string? CommercialRegistrationNameAr { get; set; }
-        public string? CommercialRegistrationNameEn { get; set; }
+        public string? NameAr { get; set; }
+        public string? NameEn { get; set; }
         public OrgType? OrganizationType { get; set; }
 
         public int? Prefix { get; set; }

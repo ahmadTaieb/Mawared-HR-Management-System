@@ -1,8 +1,9 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using Mawared.Helpers.Interfaces;
+using System.ComponentModel.DataAnnotations;
 
 namespace Mawared.Entities
 {
-    public class Department
+    public class Department : ICompanyNamedEntity
     {
         public Guid Id { get; set; }
         [Required]

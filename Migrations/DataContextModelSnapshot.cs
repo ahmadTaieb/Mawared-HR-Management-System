@@ -726,7 +726,7 @@ namespace Mawared.Migrations
                     b.HasOne("Mawared.Entities.Registration", "ParentRegistration")
                         .WithMany("SubRegistrations")
                         .HasForeignKey("ParentRegistrationId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Company");
 

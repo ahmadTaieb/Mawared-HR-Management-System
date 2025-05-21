@@ -1,9 +1,10 @@
-﻿using System;
+﻿using Mawared.Helpers.Interfaces;
+using System;
 using System.ComponentModel.DataAnnotations;
 
 namespace Mawared.Entities
 {
-    public class Registration
+    public class Registration : ICompanyNamedEntity
     {
         public Guid Id { get; set; }
         [Required]
@@ -14,8 +15,8 @@ namespace Mawared.Entities
         [RegularExpression(@"^\d+$")]
         public string CommercialRegistrationNumber { get; set; }
         [Required]
-        public string CommercialRegistrationNameAr { get; set; }
-        public string? CommercialRegistrationNameEn { get; set; }
+        public string NameAr { get; set; }
+        public string? NameEn { get; set; }
         [Required]
         public OrgType OrganizationType { get; set; }
         [Required]
