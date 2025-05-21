@@ -1,6 +1,8 @@
-﻿namespace Mawared.Entities
+﻿using Mawared.Helpers.Interfaces;
+
+namespace Mawared.Entities
 {
-    public class BusinessUnit
+    public class BusinessUnit : ICompanyNamedEntity
     {
         public Guid Id { get; set; }
 

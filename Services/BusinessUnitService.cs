@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Mawared.DTOs.BusinessUnit;
 using Mawared.Entities;
+using Mawared.Helpers.Interfaces;
 using Mawared.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.Design;
@@ -11,11 +12,12 @@ namespace Mawared.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
-        public BusinessUnitService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly IDuplicateChecker _duplicateChecker;
+        public BusinessUnitService(IUnitOfWork unitOfWork, IMapper mapper,IDuplicateChecker duplicateChecker)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _duplicateChecker = duplicateChecker;
         }
 
         public async Task<IEnumerable<BusinessUnitResponseDto>> GetAllAsync(Guid companyId)
@@ -44,6 +46,13 @@ namespace Mawared.Services
             {
                 throw new KeyNotFoundException($"company with id {businessUnitDto.CompanyId} not found");
             }
+
+
+            bool isDuplicate = await _duplicateChecker.IsDuplicateAsync<BusinessUnit>(businessUnit);
+
+            if (isDuplicate)
+                throw new InvalidOperationException("there is a businessUnit exists in this company with the same name.");
+
 
             await _unitOfWork.BusinessUnitRepository.AddBusinessUnitAsync(businessUnit);
             await _unitOfWork.Complete();

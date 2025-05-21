@@ -1,7 +1,9 @@
-﻿namespace Mawared.Entities
+﻿using Mawared.Helpers.Interfaces;
+
+namespace Mawared.Entities
 {
 
-    public class Location
+    public class Location : ICompanyNamedEntity
     {
         public Guid Id { get; set; }
         public string NameAr { get; set; }
