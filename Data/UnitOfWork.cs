@@ -14,7 +14,9 @@ public class UnitOfWork(
     IBusinessUnitRepository businessUnitRepository,
     IRegistrationRepository registrationRepository,
     ILocationRepository locationRepository,
-    IAreaRepository areaRepository
+    IAreaRepository areaRepository,
+    IFamilyMemberRepository familyMemberRepository,
+    IEducationRepository educationRepository
 ) : IUnitOfWork
 {
     public DataContext Context => context;
@@ -27,6 +29,8 @@ public class UnitOfWork(
     public IRegistrationRepository RegistrationRepository => registrationRepository;
     public ILocationRepository LocationRepository => locationRepository;
     public IAreaRepository AreaRepository => areaRepository;
+    public IFamilyMemberRepository FamilyMemberRepository => familyMemberRepository;
+    public IEducationRepository EducationRepository => educationRepository;
     public async Task<bool> Complete()
     {
         return await context.SaveChangesAsync() > 0;
@@ -35,18 +39,6 @@ public class UnitOfWork(
     public bool HasChanges()
     {
         return context.ChangeTracker.HasChanges();
-    }
-
-    public async Task<Guid> CreateArea(Area area)
-    {
-        context.Areas.Add(area);   
-        return  area.Id; 
-    }
-
-    public async Task<Guid?> CheckAreaIfExists(string country,string region,string city,string? addressAr,string? addressEn)
-    {
-        var area = context.Areas.FirstOrDefault(x=> x.Country == country && x.City == city && x.Region == region&& x.AddressEn == addressEn && x.AddressAr == addressAr);
-        return  area?.Id;
     }
 }
 

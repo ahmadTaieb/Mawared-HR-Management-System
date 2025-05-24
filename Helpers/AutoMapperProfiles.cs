@@ -4,6 +4,7 @@ using Mawared.DTOs.Area;
 using Mawared.DTOs.BusinessUnit;
 using Mawared.DTOs.Company;
 using Mawared.DTOs.Document;
+using Mawared.DTOs.Employee;
 using Mawared.DTOs.Registration;
 using Mawared.Entities;
 using Mawared.Extensions;
@@ -20,12 +21,16 @@ public class AutoMapperProfiles : Profile
 
         CreateMap<MemberUpdateDto, AppUser>();
 
-        
         CreateMap<RegisterDto, AppUser>()
+            .ForMember(dest => dest.UserName, opt => opt.MapFrom(src => src.Email))
             .ForAllMembers(opts => opts.Condition((src, dest, srcMember) =>
         srcMember != null));
 
-        
+        CreateMap<UpdateBasicInformationDto, AppUser>();
+        CreateMap<UpdateIdIqamaDto, AppUser>().ForMember(dest => dest.IqamaUrl, opt => opt.Ignore());
+        CreateMap<UpdateAddressInSaudiDto, AppUser>().ForMember(dest => dest.AddressAttachmentUrl, opt => opt.Ignore());
+        CreateMap<UpdateEmergencyContactDto, AppUser>();
+
 
         CreateMap<CompanyResponseDto, Company>().ReverseMap()
             .ForMember(dest => dest.AdminName,

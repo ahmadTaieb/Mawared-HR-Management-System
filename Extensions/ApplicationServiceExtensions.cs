@@ -43,6 +43,14 @@ public static class ApplicationServiceExtensions
 
         services.AddScoped<IDuplicateChecker, DuplicateChecker>();
 
+        services.AddScoped<IAppUserService, AppUserService>();
+        services.AddScoped<IFileStorageService, FileStorageService>();
+
+        services.AddScoped<IFamilyMemberRepository, FamilyMemberRepository>();
+        services.AddScoped<IFamilyMemberService, FamilyMemberService>();
+        services.AddScoped<IEducationRepository, EducationRepository>();
+        services.AddScoped<IEducationService, EducationService>();
+
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
         return services;

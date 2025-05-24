@@ -18,6 +18,8 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
     public DbSet<Registration> Registrations { get; set; }
     public DbSet<Location> Locations { get; set; }
     public DbSet<Area> Areas { get; set; }
+    public DbSet<FamilyMember> FamilyMembers { get; set; }
+    public DbSet<Education> Educations { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);

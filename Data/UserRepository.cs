@@ -5,17 +5,18 @@ using Mawared.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Mawared.Helpers;
 using Mawared.DTOs;
+using Mawared.DTOs.Employee;
 
 namespace Mawared.Data;
 
 
 public class UserRepository(DataContext context, IMapper mapper) : IUserRepository
 {
-    public async Task<MemberDto?> GetMemberAsync(string username, bool isCurrentUser)
+    public async Task<AppUserResponseDto?> GetMemberAsync(string username, bool isCurrentUser)
     {
         var query = context.Users
             .Where(x => x.UserName == username)
-            .ProjectTo<MemberDto>(mapper.ConfigurationProvider)
+            .ProjectTo<AppUserResponseDto>(mapper.ConfigurationProvider)
             .AsQueryable();
 
         if (isCurrentUser) query = query.IgnoreQueryFilters();
@@ -72,4 +73,39 @@ public class UserRepository(DataContext context, IMapper mapper) : IUserReposito
     {
         context.Entry(user).State = EntityState.Modified;
     }
+    public async Task<AppUser> GetByIdAsync(Guid id)
+    {
+        return await context.Users
+            .Include(u => u.Company)
+            .Include(u => u.UserRoles)
+            .FirstOrDefaultAsync(u => u.Id == id);
+    }
+
+    public async Task<AppUser> GetByEmailAsync(string email)
+    {
+        return await context.Users
+            .FirstOrDefaultAsync(u => u.Email == email);
+    }
+
+    public async Task AddAsync(AppUser user)
+    {
+        await context.Users.AddAsync(user);
+    }
+
+    public async Task UpdateAsync(AppUser user)
+    {
+        context.Entry(user).State = EntityState.Modified;
+    }
+
+    public async Task DeleteAsync(AppUser user)
+    {
+        context.Users.Remove(user);
+    }
+
+    public async Task<bool> UserExistsAsync(string email)
+    {
+        return await context.Users.AnyAsync(u => u.Email == email);
+    }
+    
+
 }

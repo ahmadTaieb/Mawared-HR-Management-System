@@ -23,6 +23,7 @@ namespace Mawared.Entities
         public string? WebSiteUrl { get; set; }
         public string? FaxNumber { get; set; }
         public string? PostalCode { get; set; }
+        public int LastEmployeeNumber { get; set; }
         public CompanyNotificationSettings NotificationSettings { get; set; }
         public virtual ICollection<Department> Departments { get; set; } = new List<Department>();
         public virtual ICollection<Registration> Registrations { get; set; } = new List<Registration>();

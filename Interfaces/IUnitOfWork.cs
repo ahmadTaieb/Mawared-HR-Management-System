@@ -13,6 +13,8 @@ public interface IUnitOfWork
     IRegistrationRepository RegistrationRepository { get; }
     ILocationRepository LocationRepository { get; }
     IAreaRepository AreaRepository { get; }
+    IFamilyMemberRepository FamilyMemberRepository { get; }
+    IEducationRepository EducationRepository { get; }
     Task<bool> Complete();
     bool HasChanges();
     
