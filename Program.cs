@@ -1,6 +1,7 @@
 using Mawared.Data;
 using Mawared.Entities;
 using Mawared.Extensions;
+using Mawared.Helpers;
 using Mawared.Middleware;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
@@ -28,7 +29,7 @@ builder.Services.Configure<ApiBehaviorOptions>(options =>
         });
     };
 });
-
+builder.Services.AddAutoMapper(typeof(AutoMapperProfiles));
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(opt =>

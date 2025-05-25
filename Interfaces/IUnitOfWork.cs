@@ -15,6 +15,10 @@ public interface IUnitOfWork
     IAreaRepository AreaRepository { get; }
     IFamilyMemberRepository FamilyMemberRepository { get; }
     IEducationRepository EducationRepository { get; }
+    IAuditLogRepository AuditLogRepository { get; }
+    IContractRepository ContractRepository { get; }
+    IPreviousRecordRepository PreviousRecordRepository { get; }
+    IScheduledChangeRepository ScheduledChangeRepository { get; }
     Task<bool> Complete();
     bool HasChanges();
     

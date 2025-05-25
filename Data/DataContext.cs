@@ -20,6 +20,10 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
     public DbSet<Area> Areas { get; set; }
     public DbSet<FamilyMember> FamilyMembers { get; set; }
     public DbSet<Education> Educations { get; set; }
+    public DbSet<PreviousRecord> PreviousRecords { get; set; }
+    public DbSet<ScheduledChange> ScheduledChanges { get; set; }
+    public DbSet<AuditLog> AuditLogs { get; set; }
+    public DbSet<Contract> Contracts { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -62,9 +66,21 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .HasForeignKey(d => d.ParentDepartmentId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.Entity<AppUser>()
+            .HasOne(a => a.Department)
+            .WithMany(d => d.Employees)
+            .HasForeignKey(a => a.DepartmentId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        //builder.Entity<Department>()
+        //    .HasOne(d => d.Manager)
+        //    .WithMany()
+        //    .HasForeignKey(d => d.ManagerId)
+        //    .OnDelete(DeleteBehavior.SetNull);
+
         builder.Entity<Department>()
             .HasOne(d => d.Manager)
-            .WithMany()
+            .WithMany(a => a.ManagedDepartments)
             .HasForeignKey(d => d.ManagerId)
             .OnDelete(DeleteBehavior.SetNull);
 
@@ -91,6 +107,23 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .WithMany(r => r.SubRegistrations)
             .HasForeignKey(r => r.ParentRegistrationId)
             .OnDelete(DeleteBehavior.NoAction); 
+
+        builder.Entity<ScheduledChange>()
+            .HasOne(s => s.AppUser)
+            .WithMany(s=> s.ScheduledChanges)
+            .HasForeignKey(s => s.AppUserId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        builder.Entity<PreviousRecord>()
+            .HasOne(s => s.AppUser)
+            .WithMany(s => s.PreviousRecords)
+            .HasForeignKey(s => s.AppUserId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+
+
+
+
 
 
     }

@@ -9,12 +9,12 @@ namespace Mawared.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IAppUserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
 
         public EducationService(
             IUnitOfWork unitOfWork,
             IMapper mapper,
-            IAppUserRepository userRepository)
+            IUserRepository userRepository)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;

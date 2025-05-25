@@ -51,6 +51,16 @@ public static class ApplicationServiceExtensions
         services.AddScoped<IEducationRepository, EducationRepository>();
         services.AddScoped<IEducationService, EducationService>();
 
+        services.AddScoped<IAuditLogRepository, AuditLogRepository>();
+        services.AddScoped<IContractRepository, ContractRepository>();
+        services.AddScoped<IContractService, ContractService>();
+
+        services.AddScoped<IScheduledChangeService, ScheduledChangeService>();
+        services.AddScoped<IScheduledChangeRepository, ScheduledChangeRepository>();
+
+        services.AddScoped<IPreviousRecordRepository, PreviousRecordrepository>();
+        services.AddScoped<IPreviousRecordService, PreviousRecordService>();
+
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
         return services;

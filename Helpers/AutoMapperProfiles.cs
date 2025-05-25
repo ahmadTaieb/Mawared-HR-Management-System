@@ -5,6 +5,7 @@ using Mawared.DTOs.BusinessUnit;
 using Mawared.DTOs.Company;
 using Mawared.DTOs.Document;
 using Mawared.DTOs.Employee;
+using Mawared.DTOs.Employee.Contracts;
 using Mawared.DTOs.Registration;
 using Mawared.Entities;
 using Mawared.Extensions;
@@ -43,7 +44,9 @@ public class AutoMapperProfiles : Profile
 
         CreateMap<Area, AreaDto>();
 
-        CreateMap<CompanyDto, Company>().ReverseMap();
+        CreateMap<CompanyDto, Company>()
+            .ForMember(dest => dest.Area, opt => opt.Ignore())
+            .ReverseMap();
 
         CreateMap<DocumentDto, Document>()
             .ReverseMap();
@@ -179,6 +182,10 @@ public class AutoMapperProfiles : Profile
 
         CreateMap<Registration, RegistrationDetailsDto>()
             .IncludeBase<Registration, RegistrationUpdateDto>();
+
+        CreateMap<Contract,ContractResponseDto>().ReverseMap();
+        CreateMap<Contract, ContractCreateDto>().ReverseMap();
+        CreateMap<Contract, ContractUpdateDto>().ReverseMap();
 
         CreateMap<string, DateOnly>().ConvertUsing(s => DateOnly.Parse(s));
         CreateMap<DateTime, DateTime>().ConvertUsing(d => DateTime.SpecifyKind(d, DateTimeKind.Utc));

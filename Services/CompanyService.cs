@@ -52,7 +52,7 @@ namespace Mawared.Services
                 });
               
             }
-            company.AdminEmail =(await _unitOfWork.UserRepository.GetUserByUsernameAsync(company.AdminEmail)).UserName;
+            company.AdminEmail = isAdminExists.UserName;
 
             await _unitOfWork.CompanyRepository.AddCompanyAsync(company);
             await _unitOfWork.Complete();

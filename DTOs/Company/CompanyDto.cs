@@ -14,9 +14,7 @@ namespace Mawared.DTOs
         [Required]
         [StringLength(100)]
         public string NameEn { get; set; }
-        public string? LogoUrl { get; set; }
         public string? BrandNameAr { get; set; }
-        [Phone]
         public string? BrandNameEn { get; set; }
         public string ContactNumber { get; set; }
         

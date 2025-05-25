@@ -80,6 +80,7 @@ public class UserRepository(DataContext context, IMapper mapper) : IUserReposito
             .Include(u => u.UserRoles)
             .FirstOrDefaultAsync(u => u.Id == id);
     }
+    
 
     public async Task<AppUser> GetByEmailAsync(string email)
     {

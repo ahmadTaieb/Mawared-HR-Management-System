@@ -64,8 +64,36 @@ public class AppUser : IdentityUser<Guid>
     public string? EmergencyContactAddress { get; set; }
     public string? EmergencyContactRelationShip { get; set; }
 
-    //public ICollection<FamilyMember> FamilyMembers { get; set; } = [];
-    //public ICollection<Education> Educations { get; set; } = [];
+    public ICollection<FamilyMember> FamilyMembers { get; set; } = [];
+    public ICollection<Education> Educations { get; set; } = [];
+
+    public Guid? DepartmentId { get; set; }
+    public Department? Department { get; set; }
+
+    public ICollection<Department> ManagedDepartments { get; set; } =[];
+
+
+    public Guid? BusinessUnitId { get; set; }
+    public BusinessUnit? BusinessUnit { get; set; }
+
+    public Guid JobTitleId { get; set; }
+    public Guid? GroupId { get; set; }
+
+    public string? GradeAr {  get; set; }
+    public string? GradeEn { get; set; }
+
+    public Guid? LineManagerId { get; set; }
+    public AppUser? LineManager { get; set; }
+
+    public EmploymentType EmploymentType { get; set; }
+    public string? IqamaProfession {  get; set; }
+
+    public ICollection<Contract> Contracts { get; set; } = [];
+    public ICollection<ScheduledChange> ScheduledChanges { get; set; } = [];
+    public ICollection<PreviousRecord> PreviousRecords { get; set; } = [];
+
+
+
 }
 public enum Gender
 {
@@ -78,54 +106,14 @@ public enum MaritalStatus
     Married , 
     Divorced
 }
+public enum EmploymentType
+{
+    Remote,
+    Tamheer ,
+    FullTime,
+    PartTime,
+    Ajeer,
+    Other,
+    DomesticLabor,
+}
 
-//        
-
-//public class EmployeeService
-//{
-//    private readonly AppDbContext _context;
-//    private readonly UserManager<Employee> _userManager;
-
-//    public EmployeeService(AppDbContext context, UserManager<Employee> userManager)
-//    {
-//        _context = context;
-//        _userManager = userManager;
-//    }
-
-//    public async Task<Guid> CreateEmployeeAsync(CreateEmployeeDto dto)
-//    {
-//        using var transaction = await _context.Database.BeginTransactionAsync();
-
-//        // ✅ جلب الشركة وتأمين رقم تسلسلي
-//        var company = await _context.Companies
-//            .FirstOrDefaultAsync(c => c.Id == dto.CompanyId);
-
-//        if (company == null)
-//            throw new KeyNotFoundException("Company not found");
-
-//        company.LastEmployeeNumber += 1;
-//        int nextNumber = company.LastEmployeeNumber;
-
-//        // ✅ إنشاء الموظف
-//        var employee = new Employee
-//        {
-//            Email = dto.Email,
-//            UserName = dto.Email,
-//            FullName = dto.FullName,
-//            Position = dto.Position,
-//            CompanyId = dto.CompanyId,
-//            SequentialNumber = nextNumber
-//        };
-
-//        var result = await _userManager.CreateAsync(employee, dto.Password);
-
-//        if (!result.Succeeded)
-//            throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
-
-//        // ✅ حفظ كل شيء
-//        await _context.SaveChangesAsync();
-//        await transaction.CommitAsync();
-
-//        return employee.Id;
-//    }
-//}

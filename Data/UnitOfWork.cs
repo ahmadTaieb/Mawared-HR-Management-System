@@ -16,7 +16,11 @@ public class UnitOfWork(
     ILocationRepository locationRepository,
     IAreaRepository areaRepository,
     IFamilyMemberRepository familyMemberRepository,
-    IEducationRepository educationRepository
+    IEducationRepository educationRepository,
+    IAuditLogRepository auditLogRepository,
+    IContractRepository contractRepository,
+    IScheduledChangeRepository scheduledChangeRepository,
+    IPreviousRecordRepository previousRecordRepository
 ) : IUnitOfWork
 {
     public DataContext Context => context;
@@ -31,6 +35,10 @@ public class UnitOfWork(
     public IAreaRepository AreaRepository => areaRepository;
     public IFamilyMemberRepository FamilyMemberRepository => familyMemberRepository;
     public IEducationRepository EducationRepository => educationRepository;
+    public IAuditLogRepository AuditLogRepository => auditLogRepository;
+    public IContractRepository ContractRepository => contractRepository;
+    public IPreviousRecordRepository PreviousRecordRepository => previousRecordRepository;
+    public IScheduledChangeRepository ScheduledChangeRepository => scheduledChangeRepository;
     public async Task<bool> Complete()
     {
         return await context.SaveChangesAsync() > 0;
