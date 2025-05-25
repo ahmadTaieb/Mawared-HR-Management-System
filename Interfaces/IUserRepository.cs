@@ -19,5 +19,8 @@ public interface IUserRepository
     Task AddAsync(AppUser user);
     Task UpdateAsync(AppUser user);
     Task<bool> UserExistsAsync(string email);
+    Task<IEnumerable<AppUser>> GetCompanyEmployees(Guid companyId);
     
+
+
 }

@@ -26,8 +26,7 @@ namespace Mawared.Data
         {
             return await _context.Locations
                 .Where(l => l.CompanyId == companyId)
-                .Include(l => l.SubLocations)
-                .Include(l => l.Manager)
+                .IgnoreAutoIncludes()
                 .ToListAsync();
         }
 

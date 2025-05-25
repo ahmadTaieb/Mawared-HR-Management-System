@@ -6,8 +6,8 @@ namespace Mawared.Interfaces
     {
         Task<IEnumerable<EducationDto>> GetByUserIdAsync(Guid userId);
         Task<EducationDto> GetByIdAsync(Guid id);
-        Task<EducationDto> CreateAsync(EducationDto dto);
-        Task<bool> UpdateAsync(Guid id, EducationDto dto);
+        Task<EducationDto> CreateAsync(EducationCreateDto dto);
+        Task<bool> UpdateAsync(Guid id, EducationUpdateDto dto);
         Task<bool> DeleteAsync(Guid id);
     }
 }

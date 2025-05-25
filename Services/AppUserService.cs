@@ -6,6 +6,8 @@ using Mawared.Entities;
 using Mawared.Helpers.Interfaces;
 using Mawared.Interfaces;
 using Microsoft.AspNetCore.Identity;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Mawared.Services
 {
@@ -24,7 +26,7 @@ namespace Mawared.Services
             _userManager = userManager;
             _fileStorageService = fileStorageService;
         }
-        public async Task<Guid> CreateAsync(RegisterDto userDto)
+        public async Task<Guid> CreateAsync(RegisterDto userDto, string creatorRole)
         {
             if (await _unitOfWork.UserRepository.UserExistsAsync(userDto.Email))
                 throw new InvalidOperationException("Email already exists");
@@ -39,9 +41,25 @@ namespace Mawared.Services
             var user = _mapper.Map<AppUser>(userDto);
             user.UserName = userDto.Email;
 
-            var result = await _userManager.CreateAsync(user, userDto.Password);
+            var Password = GenerateRandomPassword();
+
+            var result = await _userManager.CreateAsync(user, Password);
             if (!result.Succeeded)
                 throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
+
+            string role = "Member"; 
+
+            if (!string.IsNullOrEmpty(userDto.Role))
+            {
+                if (creatorRole == "Admin" && (userDto.Role == "Member" || userDto.Role == "Moderator"))
+                    role = userDto.Role;
+                else if (creatorRole == "Moderator" && userDto.Role == "Member")
+                    role = "Member";
+            }
+
+            await _userManager.AddToRoleAsync(user, role);
+
+            //TODO : send password to employee email or phone
 
             await _unitOfWork.Complete();
             return user.Id;
@@ -122,5 +140,66 @@ namespace Mawared.Services
             await _unitOfWork.Complete();
             return true;
         }
+
+        public async Task<IEnumerable<AppUserResponseDto>> GetUsersByCompanyAsync(Guid companyId)
+        {
+            var company = await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(companyId);
+
+            var users = await _unitOfWork.UserRepository.GetCompanyEmployees(companyId);
+
+            return _mapper.Map<IEnumerable<AppUser>, IEnumerable<AppUserResponseDto>>(users);
+        }
+        public async Task<bool> UpdatePassportAsync(Guid userId, UpdatePassportDto dto)
+        {
+            var user = await _unitOfWork.UserRepository.GetByIdAsync(userId);
+            if (user == null) return false;
+
+            if (!string.IsNullOrEmpty(dto.PassportNumber))
+                user.PassportNumber = dto.PassportNumber;
+
+            if (!string.IsNullOrEmpty(dto.PassportIssuePlace))
+                user.PassportIssuePlace = dto.PassportIssuePlace;
+
+            if (dto.PassportIssueDate.HasValue)
+                user.PassportIssueDate = dto.PassportIssueDate.Value;
+
+            if (dto.PassportExpiryDate.HasValue)
+                user.PassportExpiryDate = dto.PassportExpiryDate.Value;
+
+            if (dto.PassportAttachment != null)
+            {
+                user.PassportFile = await _fileStorageService.SaveFileAsync(dto.PassportAttachment, "passport-files");
+            }
+
+            await _unitOfWork.UserRepository.UpdateAsync(user);
+            return await _unitOfWork.Complete();
+        }
+
+        private string GenerateRandomPassword(int length = 8)
+        {
+            const string AllowedChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*";
+
+            if (length <= 0) throw new ArgumentOutOfRangeException(nameof(length), "Password length must be positive.");
+
+            var password = new StringBuilder();
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                byte[] uintBuffer = new byte[sizeof(uint)];
+
+                while (password.Length < length)
+                {
+                    rng.GetBytes(uintBuffer);
+                    uint num = BitConverter.ToUInt32(uintBuffer, 0);
+                    password.Append(AllowedChars[(int)(num % (uint)AllowedChars.Length)]);
+                }
+            }
+
+            return password.ToString();
+        }
+        public async Task<AppUserResponseDto> GetUserById(Guid userId)
+        {
+            return  _mapper.Map<AppUserResponseDto>(await _unitOfWork.UserRepository.GetByIdAsync(userId)) ;
+        }
+
     }
 }

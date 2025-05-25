@@ -57,8 +57,16 @@ namespace Mawared.Controllers
             }
 
         }
+        [HttpPost("with-admin")]
+        public async Task<IActionResult> CreateCompanyWithAdmin([FromBody] CompanyDto companyDto)
+        {
+            
+            var adminEmail = companyDto.AdminEmail; 
+            var companyId = await _companyService.CreateCompanyWithAdminAsync(companyDto, adminEmail);
+            return Ok(companyId);
+        }
 
-        [HttpPut("general-Info{id}")]
+        [HttpPut("general-Info/{id}")]
         public async Task<IActionResult> UpdateGeneralInformation(Guid id, [FromBody] GeneralInformationDto companyDto)
         {
             if (companyDto is null) return BadRequest("data that you sent is empty");

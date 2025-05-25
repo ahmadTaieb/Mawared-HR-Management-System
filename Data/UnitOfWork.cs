@@ -1,5 +1,6 @@
 ﻿using Mawared.Entities;
 using Mawared.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
 namespace Mawared.Data;
@@ -16,7 +17,16 @@ public class UnitOfWork(
     ILocationRepository locationRepository,
     IAreaRepository areaRepository,
     IFamilyMemberRepository familyMemberRepository,
-    IEducationRepository educationRepository
+    IEducationRepository educationRepository,
+    IAuditLogRepository auditLogRepository,
+    IContractRepository contractRepository,
+    IScheduledChangeRepository scheduledChangeRepository,
+    IPreviousRecordRepository previousRecordRepository,
+    ISalaryRepository salaryRepository,
+    ITransactionRepository transactionRepository,
+    IDocumentTypeRepository documentTypeRepository,
+    IAssetTypeRepository assetTypeRepository,
+    IAssetRepository assetRepository
 ) : IUnitOfWork
 {
     public DataContext Context => context;
@@ -31,10 +41,21 @@ public class UnitOfWork(
     public IAreaRepository AreaRepository => areaRepository;
     public IFamilyMemberRepository FamilyMemberRepository => familyMemberRepository;
     public IEducationRepository EducationRepository => educationRepository;
+    public IAuditLogRepository AuditLogRepository => auditLogRepository;
+    public IContractRepository ContractRepository => contractRepository;
+    public IPreviousRecordRepository PreviousRecordRepository => previousRecordRepository;
+    public IScheduledChangeRepository ScheduledChangeRepository => scheduledChangeRepository;
+    public ISalaryRepository SalaryRepository => salaryRepository;
+    public ITransactionRepository TransactionRepository => transactionRepository;
+    public IDocumentTypeRepository DocumentTypeRepository => documentTypeRepository;
+    public IAssetTypeRepository AssetTypeRepository => assetTypeRepository;
+    public IAssetRepository AssetRepository => assetRepository;
+
     public async Task<bool> Complete()
-    {
+    {  
         return await context.SaveChangesAsync() > 0;
     }
+
 
     public bool HasChanges()
     {

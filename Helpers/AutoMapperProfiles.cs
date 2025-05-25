@@ -1,11 +1,16 @@
 ﻿using AutoMapper;
 using Mawared.DTOs;
 using Mawared.DTOs.Area;
+using Mawared.DTOs.Asset;
+using Mawared.DTOs.AssetType;
 using Mawared.DTOs.BusinessUnit;
 using Mawared.DTOs.Company;
 using Mawared.DTOs.Document;
+using Mawared.DTOs.DocumentUser;
 using Mawared.DTOs.Employee;
+using Mawared.DTOs.Employee.Contracts;
 using Mawared.DTOs.Registration;
+using Mawared.DTOs.Transaction;
 using Mawared.Entities;
 using Mawared.Extensions;
 
@@ -31,6 +36,7 @@ public class AutoMapperProfiles : Profile
         CreateMap<UpdateAddressInSaudiDto, AppUser>().ForMember(dest => dest.AddressAttachmentUrl, opt => opt.Ignore());
         CreateMap<UpdateEmergencyContactDto, AppUser>();
 
+        CreateMap<AppUserResponseDto, AppUser>().ReverseMap();
 
         CreateMap<CompanyResponseDto, Company>().ReverseMap()
             .ForMember(dest => dest.AdminName,
@@ -43,7 +49,9 @@ public class AutoMapperProfiles : Profile
 
         CreateMap<Area, AreaDto>();
 
-        CreateMap<CompanyDto, Company>().ReverseMap();
+        CreateMap<CompanyDto, Company>()
+            .ForMember(dest => dest.Area, opt => opt.Ignore())
+            .ReverseMap();
 
         CreateMap<DocumentDto, Document>()
             .ReverseMap();
@@ -179,6 +187,37 @@ public class AutoMapperProfiles : Profile
 
         CreateMap<Registration, RegistrationDetailsDto>()
             .IncludeBase<Registration, RegistrationUpdateDto>();
+
+        CreateMap<Contract,ContractResponseDto>().ReverseMap();
+        CreateMap<Contract, ContractCreateDto>().ReverseMap();
+        CreateMap<Contract, ContractUpdateDto>().ReverseMap();
+
+
+        CreateMap<FamilyMember, FamilyMemberDto>().ReverseMap();
+        CreateMap<CreateFamilyMemberDto, FamilyMember>().ReverseMap();
+        CreateMap<UpdateFamilyMemberDto, FamilyMember>().ReverseMap();
+
+        CreateMap<Education, EducationDto>().ReverseMap();
+        CreateMap<EducationCreateDto, Education>().ReverseMap();
+        CreateMap<EducationUpdateDto, Education>().ReverseMap();
+        
+        CreateMap<Transaction, TransactionDto>().ReverseMap();
+        CreateMap<TransactionCreateDto, Transaction>().ReverseMap();
+        CreateMap<TransactionUpdateDto, Transaction>().ReverseMap();
+
+        CreateMap<DocumentUser, DocumentUserDto>().ReverseMap();
+        CreateMap<DocumentUser, DocumentUserCreateDto>().ReverseMap();
+        CreateMap<DocumentUser, DocumentUserUpdateDto>().ReverseMap();
+        CreateMap<AssetType, AssetTypeDto>().ReverseMap();
+        CreateMap<AssetType, AssetTypeCreateDto>().ReverseMap();
+        CreateMap<AssetType, AssetTypeUpdateDto>().ReverseMap();
+
+        CreateMap<Asset, AssetDto>().ReverseMap();
+        CreateMap<Asset, AssetCreateDto>().ReverseMap();
+        CreateMap<Asset, AssetUpdateDto>().ReverseMap();
+
+
+
 
         CreateMap<string, DateOnly>().ConvertUsing(s => DateOnly.Parse(s));
         CreateMap<DateTime, DateTime>().ConvertUsing(d => DateTime.SpecifyKind(d, DateTimeKind.Utc));

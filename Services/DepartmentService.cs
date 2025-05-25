@@ -45,6 +45,12 @@ namespace Mawared.Services
                 throw new KeyNotFoundException($"company with id {departmentDto.CompanyId} not found");
             }
 
+            var user = await _unitOfWork.UserRepository.GetByIdAsync(departmentDto.ManagerId ?? Guid.Empty);
+            if (user == null && departmentDto.ManagerId is not null)
+            {
+                throw new KeyNotFoundException($"manager with id {departmentDto.ManagerId} not found");
+            }
+
             bool isDuplicate = await _duplicateChecker.IsDuplicateAsync<Department>(department);
 
             if (isDuplicate)

@@ -9,12 +9,12 @@ namespace Mawared.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IAppUserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
 
         public EducationService(
             IUnitOfWork unitOfWork,
             IMapper mapper,
-            IAppUserRepository userRepository)
+            IUserRepository userRepository)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
@@ -23,8 +23,9 @@ namespace Mawared.Services
 
         public async Task<IEnumerable<EducationDto>> GetByUserIdAsync(Guid userId)
         {
-            if (!await _unitOfWork.UserRepository.UserExistsAsync(userId.ToString()))
-                throw new KeyNotFoundException("User not found");
+                var user = await _unitOfWork.UserRepository.GetUserByIdAsync(userId);
+            if (user is null)
+                throw new KeyNotFoundException("User not found"); 
 
             var educations = await _unitOfWork.EducationRepository.GetByUserIdAsync(userId);
             return _mapper.Map<IEnumerable<EducationDto>>(educations);
@@ -39,9 +40,10 @@ namespace Mawared.Services
             return _mapper.Map<EducationDto>(education);
         }
 
-        public async Task<EducationDto> CreateAsync(EducationDto dto)
+        public async Task<EducationDto> CreateAsync(EducationCreateDto dto)
         {
-            if (!await _unitOfWork.UserRepository.UserExistsAsync(dto.AppUserId.ToString()))
+            var user = await _unitOfWork.UserRepository.GetUserByIdAsync(dto.AppUserId);
+            if (user is null)
                 throw new KeyNotFoundException("User not found");
 
             var education = _mapper.Map<Education>(dto);
@@ -51,25 +53,27 @@ namespace Mawared.Services
             return _mapper.Map<EducationDto>(education);
         }
 
-        public async Task<bool> UpdateAsync(Guid id, EducationDto dto)
+        public async Task<bool> UpdateAsync(Guid id, EducationUpdateDto dto)
         {
-            if (!await _unitOfWork.EducationRepository.ExistsAsync(id))
+            
+
+            var e = await _unitOfWork.EducationRepository.GetByIdAsync(id);
+            if (e == null)
                 return false;
 
-            var education = _mapper.Map<Education>(dto);
-            education.Id = id;
+            _mapper.Map(dto, e);
 
-            _unitOfWork.EducationRepository.UpdateAsync(education);
+            await _unitOfWork.EducationRepository.UpdateAsync(e);
             return await _unitOfWork.Complete();
         }
-
+        
         public async Task<bool> DeleteAsync(Guid id)
         {
             var education = await _unitOfWork.EducationRepository.GetByIdAsync(id);
             if (education == null)
                 return false;
 
-            _unitOfWork.EducationRepository.DeleteAsync(education);
+            await _unitOfWork.EducationRepository.DeleteAsync(education);
             return await _unitOfWork.Complete();
         }
     }

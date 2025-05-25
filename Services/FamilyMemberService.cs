@@ -9,12 +9,12 @@ namespace Mawared.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-        private readonly IAppUserRepository _userRepository;
+        private readonly IUserRepository _userRepository;
 
         public FamilyMemberService(
             IUnitOfWork unitOfWork,
             IMapper mapper,
-            IAppUserRepository userRepository)
+            IUserRepository userRepository)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
@@ -23,7 +23,8 @@ namespace Mawared.Services
 
         public async Task<IEnumerable<FamilyMemberDto>> GetByUserIdAsync(Guid userId)
         {
-            if (!await _unitOfWork.UserRepository.UserExistsAsync(userId.ToString()))
+            var user = await _unitOfWork.UserRepository.GetUserByIdAsync(userId);
+            if (user is null)
                 throw new KeyNotFoundException("User not found");
 
             var members = await _unitOfWork.FamilyMemberRepository.GetByUserIdAsync(userId);
@@ -39,9 +40,10 @@ namespace Mawared.Services
             return _mapper.Map<FamilyMemberDto>(member);
         }
 
-        public async Task<FamilyMemberDto> CreateAsync(FamilyMemberDto dto)
+        public async Task<FamilyMemberDto> CreateAsync(CreateFamilyMemberDto dto)
         {
-            if (!await _unitOfWork.UserRepository.UserExistsAsync(dto.AppUserId.ToString()))
+            var user = await _unitOfWork.UserRepository.GetUserByIdAsync(dto.AppUserId);
+            if (user is null)
                 throw new KeyNotFoundException("User not found");
 
             var member = _mapper.Map<FamilyMember>(dto);
@@ -51,17 +53,16 @@ namespace Mawared.Services
             return _mapper.Map<FamilyMemberDto>(member);
         }
 
-        public async Task<bool> UpdateAsync(Guid id, FamilyMemberDto dto)
+        public async Task<bool> UpdateAsync(Guid id, UpdateFamilyMemberDto dto)
         {
-            if (await _unitOfWork.FamilyMemberRepository.GetByIdAsync(id) is null)
-                return false;
+            var existing = await _unitOfWork.FamilyMemberRepository.GetByIdAsync(id);
+            if (existing is null) return false;
 
-            var member = _mapper.Map<FamilyMember>(dto);
-            member.Id = id;
-
-            await _unitOfWork.FamilyMemberRepository.UpdateAsync(member);
+            _mapper.Map(dto, existing); 
+            await _unitOfWork.FamilyMemberRepository.UpdateAsync(existing);
             return await _unitOfWork.Complete();
         }
+
 
         public async Task<bool> DeleteAsync(Guid id)
         {

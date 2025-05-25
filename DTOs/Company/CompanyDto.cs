@@ -6,17 +6,15 @@ namespace Mawared.DTOs
     public class CompanyDto
     {
         
-        [Required]
-        public Guid AdminId { get; set; }
+        
+        public Guid? AdminId { get; set; }
         [Required]
         [StringLength(100)]
         public string NameAr { get; set; }
         [Required]
         [StringLength(100)]
         public string NameEn { get; set; }
-        public string? LogoUrl { get; set; }
         public string? BrandNameAr { get; set; }
-        [Phone]
         public string? BrandNameEn { get; set; }
         public string ContactNumber { get; set; }
         
@@ -33,5 +31,7 @@ namespace Mawared.DTOs
         public string? WebSiteUrl { get; set; }
         [Phone]
         public string? FaxNumber { get; set; }
+        [EmailAddress]
+        public string? AdminEmail { get; set; }
     }
 }

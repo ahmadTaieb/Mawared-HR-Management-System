@@ -16,7 +16,7 @@ namespace Mawared.DTOs.Employee
 
         public DateOnly? Id_IqamaIssueExpiry { get; set; }
 
-        [FileExtensions(Extensions = "jpg,jpeg,png,pdf", ErrorMessage = "Only jpg, jpeg, png, and pdf files are allowed")]
+        
         public IFormFile? IqamaFile { get; set; }
     }
 }

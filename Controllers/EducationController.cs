@@ -23,19 +23,9 @@ namespace Mawared.Controllers
                 var educations = await _educationService.GetByUserIdAsync(userId);
                 return Ok(educations);
             }
-            catch (Exception ex)
+            catch (KeyNotFoundException ex)
             {
-                return StatusCode(500, ex.Message);
-            }
-        }
-
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] EducationDto dto)
-        {
-            try
-            {
-                var result = await _educationService.CreateAsync(dto);
-                return CreatedAtAction(nameof(GetByUser), new { userId = result.AppUserId }, result);
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {
@@ -43,13 +33,34 @@ namespace Mawared.Controllers
             }
         }
 
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] EducationCreateDto dto)
+        {
+            try
+            {
+                var result = await _educationService.CreateAsync(dto);
+                return Ok( result);
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
+            }catch (Exception ex)
+            {
+                return BadRequest(ex.Message);
+            }
+        }
+
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(Guid id, [FromBody] EducationDto dto)
+        public async Task<IActionResult> Update(Guid id, [FromBody] EducationUpdateDto dto)
         {
             try
             {
                 var result = await _educationService.UpdateAsync(id, dto);
                 return result ? NoContent() : NotFound();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {
@@ -64,6 +75,10 @@ namespace Mawared.Controllers
             {
                 var result = await _educationService.DeleteAsync(id);
                 return result ? NoContent() : NotFound();
+            }
+            catch (KeyNotFoundException ex)
+            {
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {

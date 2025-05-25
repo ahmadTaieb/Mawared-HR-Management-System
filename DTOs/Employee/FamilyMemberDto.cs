@@ -31,6 +31,6 @@ namespace Mawared.DTOs.Employee
         public int InsuranceNumber { get; set; }
 
         public Guid AppUserId { get; set; }
-        public AppUser AppUser { get; set; }
+
     }
 }

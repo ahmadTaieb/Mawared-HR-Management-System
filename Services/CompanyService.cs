@@ -4,13 +4,17 @@ using Mawared.DTOs;
 using Mawared.DTOs.Company;
 using Mawared.Entities;
 using Mawared.Interfaces;
+using Microsoft.AspNetCore.Identity;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Mawared.Services
 {
-    public class CompanyService( IMapper mapper, IUnitOfWork unitOfWork) : ICompanyService
+    public class CompanyService( IMapper mapper, IUnitOfWork unitOfWork , UserManager<AppUser> userManager) : ICompanyService
     {
         private readonly IMapper _mapper = mapper;
         private readonly IUnitOfWork _unitOfWork = unitOfWork;
+        private readonly UserManager<AppUser> _userManager = userManager;
 
         public async Task<CompanyResponseDto> GetCompanyByIdAsync(Guid id)
         {
@@ -52,12 +56,61 @@ namespace Mawared.Services
                 });
               
             }
-            company.AdminEmail =(await _unitOfWork.UserRepository.GetUserByUsernameAsync(company.AdminEmail)).UserName;
+            company.AdminEmail = isAdminExists.UserName;
 
             await _unitOfWork.CompanyRepository.AddCompanyAsync(company);
             await _unitOfWork.Complete();
 
             return _mapper.Map<CompanyResponseDto>(company);
+        }
+        public async Task<Guid> CreateCompanyWithAdminAsync(CompanyDto companyDto, string adminEmail)
+        {
+            var company = _mapper.Map<Company>(companyDto);
+            await _unitOfWork.CompanyRepository.AddCompanyAsync(company);
+            await _unitOfWork.Complete();
+
+            var adminUser = new AppUser
+            {
+                UserName = adminEmail,
+                Email = adminEmail,
+                CompanyId = company.Id,
+                KnownAs = "Admin",
+                FullNameEn = "Company Admin",
+                FullNameAr = "مدير الشركة",
+                Gender = "Male", 
+                City = companyDto.Area.City ?? "",
+                Country = companyDto.Area.Country ?? "",
+                
+            };
+
+            var password = GenerateRandomPassword(); // أو استخدم كلمة مرور ثابتة مؤقتًا
+            var result = await _userManager.CreateAsync(adminUser, password);
+
+            if (!result.Succeeded)
+                throw new Exception(string.Join(", ", result.Errors.Select(e => e.Description)));
+
+            await _userManager.AddToRoleAsync(adminUser, "Admin");
+
+            // يمكنك إرسال كلمة المرور على البريد هنا
+
+            await _unitOfWork.Complete();
+            return company.Id;
+        }
+        private string GenerateRandomPassword(int length = 8)
+        {
+            const string AllowedChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!@#$%^&*";
+            var password = new StringBuilder();
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                byte[] uintBuffer = new byte[sizeof(uint)];
+                while (password.Length < length)
+                {
+                    rng.GetBytes(uintBuffer);
+                    uint num = BitConverter.ToUInt32(uintBuffer, 0);
+                    password.Append(AllowedChars[(int)(num % (uint)AllowedChars.Length)]);
+                }
+            }
+            return password.ToString();
         }
 
         public async Task<bool> UpdateGeneralInformationAsync(Guid id, GeneralInformationDto dto)

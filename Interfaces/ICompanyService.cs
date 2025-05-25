@@ -13,6 +13,7 @@ namespace Mawared.Interfaces
         Task<bool> RemoveLogoAsync(Guid companyId);
         Task<bool> UpdateContactInformationAsync(Guid id, ContactInformationDto companyDto);
         Task<bool> UpdateGeneralInformationAsync(Guid id, GeneralInformationDto companyDto);
+        Task<Guid> CreateCompanyWithAdminAsync(CompanyDto companyDto, string adminEmail);
     }
 
 }

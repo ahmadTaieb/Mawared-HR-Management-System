@@ -14,10 +14,6 @@ public class RegisterDto
     [EmailAddress(ErrorMessage = "Invalid email format")]
     public string Email { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Password is required")]
-    [StringLength(8, MinimumLength = 4, ErrorMessage = "Password must be 4-8 characters")]
-    public string Password { get; set; } = string.Empty;
-
     // Basic Information
     [Required(ErrorMessage = "KnownAs is required")]
     public string KnownAs { get; set; } = string.Empty;
@@ -55,6 +51,9 @@ public class RegisterDto
 
     [Required(ErrorMessage = "Arabic full name is required")]
     public string FullNameAr { get; set; } = string.Empty;
+    public string? Role { get; set; }
+
+    public string Password { get; set; } = string.Empty.ToString();
 
     // ID/Iqama Information
     [Required(ErrorMessage = "ID/Iqama number is required")]

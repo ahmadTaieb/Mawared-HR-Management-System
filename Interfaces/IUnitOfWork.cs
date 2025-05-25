@@ -1,4 +1,5 @@
-﻿using Mawared.Entities;
+﻿using Mawared.Data;
+using Mawared.Entities;
 
 namespace Mawared.Interfaces;
 
@@ -15,6 +16,15 @@ public interface IUnitOfWork
     IAreaRepository AreaRepository { get; }
     IFamilyMemberRepository FamilyMemberRepository { get; }
     IEducationRepository EducationRepository { get; }
+    IAuditLogRepository AuditLogRepository { get; }
+    IContractRepository ContractRepository { get; }
+    IPreviousRecordRepository PreviousRecordRepository { get; }
+    IScheduledChangeRepository ScheduledChangeRepository { get; }
+    ISalaryRepository SalaryRepository { get; }
+    ITransactionRepository TransactionRepository { get; }
+    IDocumentTypeRepository DocumentTypeRepository { get; }
+    IAssetTypeRepository AssetTypeRepository { get; }
+    IAssetRepository AssetRepository { get; }
     Task<bool> Complete();
     bool HasChanges();
     

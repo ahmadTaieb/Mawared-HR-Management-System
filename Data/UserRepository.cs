@@ -80,6 +80,7 @@ public class UserRepository(DataContext context, IMapper mapper) : IUserReposito
             .Include(u => u.UserRoles)
             .FirstOrDefaultAsync(u => u.Id == id);
     }
+    
 
     public async Task<AppUser> GetByEmailAsync(string email)
     {
@@ -106,6 +107,9 @@ public class UserRepository(DataContext context, IMapper mapper) : IUserReposito
     {
         return await context.Users.AnyAsync(u => u.Email == email);
     }
-    
+    public async Task<IEnumerable<AppUser>> GetCompanyEmployees(Guid companyId)
+    {
+        return await context.Users.Where(x => x.CompanyId == companyId).ToListAsync();
+    }
 
 }

@@ -20,6 +20,17 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
     public DbSet<Area> Areas { get; set; }
     public DbSet<FamilyMember> FamilyMembers { get; set; }
     public DbSet<Education> Educations { get; set; }
+    public DbSet<PreviousRecord> PreviousRecords { get; set; }
+    public DbSet<ScheduledChange> ScheduledChanges { get; set; }
+    public DbSet<AuditLog> AuditLogs { get; set; }
+    public DbSet<Contract> Contracts { get; set; }
+    public DbSet<SalaryComponent> SalaryComponents { get; set; }
+    public DbSet<Salary> Salaries { get; set; }
+    public DbSet<Transaction> Transactions { get; set; }
+    public DbSet<DocumentType> DocumentTypes { get; set; }
+    public DbSet<DocumentUser> DocumentUsers { get; set; }
+    public DbSet<AssetType> AssetTypes { get; set; }
+    public DbSet<Asset> Assets { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -62,9 +73,21 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .HasForeignKey(d => d.ParentDepartmentId)
             .OnDelete(DeleteBehavior.Restrict);
 
+        builder.Entity<AppUser>()
+            .HasOne(a => a.Department)
+            .WithMany(d => d.Employees)
+            .HasForeignKey(a => a.DepartmentId)
+            .OnDelete(DeleteBehavior.SetNull);
+
+        //builder.Entity<Department>()
+        //    .HasOne(d => d.Manager)
+        //    .WithMany()
+        //    .HasForeignKey(d => d.ManagerId)
+        //    .OnDelete(DeleteBehavior.SetNull);
+
         builder.Entity<Department>()
             .HasOne(d => d.Manager)
-            .WithMany()
+            .WithMany(a => a.ManagedDepartments)
             .HasForeignKey(d => d.ManagerId)
             .OnDelete(DeleteBehavior.SetNull);
 
@@ -91,6 +114,28 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .WithMany(r => r.SubRegistrations)
             .HasForeignKey(r => r.ParentRegistrationId)
             .OnDelete(DeleteBehavior.NoAction); 
+
+        builder.Entity<ScheduledChange>()
+            .HasOne(s => s.AppUser)
+            .WithMany(s=> s.ScheduledChanges)
+            .HasForeignKey(s => s.AppUserId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        builder.Entity<PreviousRecord>()
+            .HasOne(s => s.AppUser)
+            .WithMany(s => s.PreviousRecords)
+            .HasForeignKey(s => s.AppUserId)
+            .OnDelete(DeleteBehavior.NoAction);
+
+        builder.Entity<Transaction>()
+            .HasOne(t => t.AppUser)
+            .WithMany(s=>s.Transactions)
+            .HasForeignKey(t => t.AppUserId)
+            .OnDelete(DeleteBehavior.NoAction); 
+
+
+
+
 
 
     }

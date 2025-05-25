@@ -9,7 +9,7 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace Mawared.Controllers;
 
-[Authorize]
+//[Authorize]
 [Route("api/[controller]")]
 [ApiController]
 public class UsersController(IUnitOfWork unitOfWork, IMapper mapper ,IAppUserService _userService) : BaseApiController
@@ -23,14 +23,16 @@ public class UsersController(IUnitOfWork unitOfWork, IMapper mapper ,IAppUserSer
         Response.AddPaginationHeader(users);
 
         return Ok(users);
-    } 
+    }
 
-    [HttpPost]
-    public async Task<IActionResult> Create([FromBody] RegisterDto userDto)
+    [Authorize(Roles = "Admin,Moderator")]
+    [HttpPost("create")]
+    public async Task<IActionResult> Create([FromForm] RegisterDto userDto)
     {
         try
         {
-            var id = await _userService.CreateAsync(userDto);
+            var currentUserRole = User.IsInRole("Admin") ? "Admin" : (User.IsInRole("Moderator") ? "Moderator" : "Member");
+            var id = await _userService.CreateAsync(userDto, currentUserRole);
             return Ok(id);
         }
         catch (InvalidOperationException ex)
@@ -42,7 +44,7 @@ public class UsersController(IUnitOfWork unitOfWork, IMapper mapper ,IAppUserSer
             return StatusCode(500, ex.Message);
         }
     }
-    
+
     [HttpGet("{username}")]  // /api/users/2
     public async Task<ActionResult<AppUserResponseDto>> GetUserAsync(string username)
     {
@@ -96,6 +98,13 @@ public class UsersController(IUnitOfWork unitOfWork, IMapper mapper ,IAppUserSer
         var result = await _userService.UpdateEmergencyContactAsync(userId, dto);
         return result ? NoContent() : NotFound();
     }
+    [HttpPut("{userId}/passport")]
+    public async Task<IActionResult> UpdatePassport(Guid userId, [FromForm] UpdatePassportDto dto)
+    {
+        var result = await _userService.UpdatePassportAsync(userId, dto);
+        return result ? NoContent() : NotFound();
+    }
+
 
     [HttpDelete("{userId}")]
     public async Task<IActionResult> DeleteUser(Guid userId)
@@ -109,6 +118,18 @@ public class UsersController(IUnitOfWork unitOfWork, IMapper mapper ,IAppUserSer
         {
             return StatusCode(500, "Internal server error");
         }
+    }
+    [HttpGet("getEmployees/{companyId}")]
+    public async Task<IActionResult> GetEmployeesByCompany(Guid companyId)
+    {
+        var res = await _userService.GetUsersByCompanyAsync(companyId);
+        return Ok(res);
+    }
+    [HttpGet("getEmployee/{id}")]
+    public async Task<IActionResult> GetEmployeeById(Guid id)
+    {
+        var res = await _userService.GetUserById(id);
+        return Ok(res);
     }
 
 }
