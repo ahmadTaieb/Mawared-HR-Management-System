@@ -25,7 +25,7 @@ namespace Mawared.Controllers
             {
                 var departments = await _departmentService.GetAllDepartmentsAsync(companyId);
                 return Ok(departments);
-            }
+        }
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
@@ -56,7 +56,7 @@ namespace Mawared.Controllers
                 return NotFound(ex.Message);
             }
             catch (Exception ex)
-            {   
+        {
                 return BadRequest(ex.Message);
             }
         }
@@ -74,7 +74,7 @@ namespace Mawared.Controllers
                 return NotFound(ex.Message);
             }
             catch (Exception ex)
-            {
+        {
                 return BadRequest(ex.Message);
             } 
         }

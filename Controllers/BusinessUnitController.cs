@@ -25,7 +25,7 @@ namespace Mawared.Controllers
             {
                 var businessUnits = await _businessUnitService.GetAllAsync(companyId);
                 return businessUnits != null ? Ok(businessUnits) : NotFound();
-            }
+        }
             catch (KeyNotFoundException ex)
             {
                 return NotFound(ex.Message);
@@ -49,7 +49,7 @@ namespace Mawared.Controllers
         {
             try
             {
-                var unit = await _businessUnitService.CreateAsync(dto);
+            var unit = await _businessUnitService.CreateAsync(dto);
                 return Ok(unit);
             }
             catch (KeyNotFoundException ex)

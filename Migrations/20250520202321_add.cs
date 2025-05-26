@@ -195,6 +195,7 @@ namespace Mawared.Migrations
                     BrandNameAr = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     AreaId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ContactNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    AdminEmail = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PO_box = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     CurrencyType = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     MedicalInsuranceProviders = table.Column<string>(type: "nvarchar(max)", nullable: true),
@@ -224,9 +225,12 @@ namespace Mawared.Migrations
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CompanyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Description = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ManagerId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    NameAr = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NameEn = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Description = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    ManagerId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -273,11 +277,14 @@ namespace Mawared.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NameAr = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NameEn = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Category = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CompanyId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    CompanyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ParentDepartmentId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    ManagerId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    ManagerId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -330,11 +337,14 @@ namespace Mawared.Migrations
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NameAr = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    NameEn = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     ParentId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
                     CompanyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     ManagerId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
-                    Level = table.Column<int>(type: "int", nullable: false)
+                    Level = table.Column<int>(type: "int", nullable: false),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -364,12 +374,15 @@ namespace Mawared.Migrations
                     Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CompanyId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     CommercialRegistrationNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    CommercialRegistrationName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CommercialRegistrationNameAr = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CommercialRegistrationNameEn = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     OrganizationType = table.Column<int>(type: "int", nullable: false),
                     Prefix = table.Column<int>(type: "int", nullable: false),
                     OrgNoInMinistryOfLabour = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     GOSISubscriptionNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    ParentRegistrationId = table.Column<Guid>(type: "uniqueidentifier", nullable: true)
+                    ParentRegistrationId = table.Column<Guid>(type: "uniqueidentifier", nullable: true),
+                    CreatedAt = table.Column<DateTime>(type: "datetime2", nullable: false),
+                    UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -384,8 +397,7 @@ namespace Mawared.Migrations
                         name: "FK_Registrations_Registrations_ParentRegistrationId",
                         column: x => x.ParentRegistrationId,
                         principalTable: "Registrations",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.NoAction);
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateIndex(

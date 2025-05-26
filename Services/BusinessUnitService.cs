@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using Mawared.DTOs.BusinessUnit;
 using Mawared.Entities;
+using Mawared.Helpers.Interfaces;
 using Mawared.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.Design;
@@ -11,11 +12,12 @@ namespace Mawared.Services
     {
         private readonly IUnitOfWork _unitOfWork;
         private readonly IMapper _mapper;
-
-        public BusinessUnitService(IUnitOfWork unitOfWork, IMapper mapper)
+        private readonly IDuplicateChecker _duplicateChecker;
+        public BusinessUnitService(IUnitOfWork unitOfWork, IMapper mapper,IDuplicateChecker duplicateChecker)
         {
             _unitOfWork = unitOfWork;
             _mapper = mapper;
+            _duplicateChecker = duplicateChecker;
         }
 
         public async Task<IEnumerable<BusinessUnitResponseDto>> GetAllAsync(Guid companyId)
@@ -24,7 +26,7 @@ namespace Mawared.Services
             if (company == null)
             {
                 throw new KeyNotFoundException($"company with id {companyId} not found");
-            }
+        }
 
             var units = await _unitOfWork.BusinessUnitRepository.GetAllAsync(companyId);
             return _mapper.Map<IEnumerable<BusinessUnitResponseDto>>(units);
@@ -44,6 +46,13 @@ namespace Mawared.Services
             {
                 throw new KeyNotFoundException($"company with id {businessUnitDto.CompanyId} not found");
             }
+
+
+            bool isDuplicate = await _duplicateChecker.IsDuplicateAsync<BusinessUnit>(businessUnit);
+
+            if (isDuplicate)
+                throw new InvalidOperationException("there is a businessUnit exists in this company with the same name.");
+
 
             await _unitOfWork.BusinessUnitRepository.AddBusinessUnitAsync(businessUnit);
             await _unitOfWork.Complete();
@@ -68,7 +77,7 @@ namespace Mawared.Services
             {
                 var manager = await _unitOfWork.UserRepository.GetUserByIdAsync(businessUnitDto.ManagerId);
                 if (manager == null)
-                {
+        {
                     throw new KeyNotFoundException($"manager with id {businessUnitDto.ManagerId} not found");
                 }
             }

@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Mawared.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20250510132344_update-registration-date")]
-    partial class updateregistrationdate
+    [Migration("20250520202321_add")]
+    partial class add
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -729,7 +729,7 @@ namespace Mawared.Migrations
                     b.HasOne("Mawared.Entities.Registration", "ParentRegistration")
                         .WithMany("SubRegistrations")
                         .HasForeignKey("ParentRegistrationId")
-                        .OnDelete(DeleteBehavior.SetNull);
+                        .OnDelete(DeleteBehavior.NoAction);
 
                     b.Navigation("Company");
 

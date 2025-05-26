@@ -1,4 +1,6 @@
-﻿namespace Mawared.DTOs.Document
+﻿using System;
+
+namespace Mawared.DTOs.Document
 {
     public class DocumentDto
     {
@@ -7,8 +9,8 @@
         public string? Name { get; set; }
         public string? Description { get; set; }
         public DateTime? ExpiryDate { get; set; }
-        public bool? IncludeInEmployeeProfile { get; set; } 
+        public bool? IncludeInEmployeeProfile { get; set; }
         public string? Url { get; set; }
-        
+
     }
 }

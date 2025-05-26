@@ -55,7 +55,7 @@ namespace Mawared.Controllers
             {
                 return NotFound(ex.Message);
             }
-            
+
         }
 
         [HttpPut("general-Info{id}")]

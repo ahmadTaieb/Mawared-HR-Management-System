@@ -1,4 +1,6 @@
 ﻿using Mawared.Data;
+using Mawared.Helpers;
+using Mawared.Helpers.Interfaces;
 using Mawared.Interfaces;
 using Mawared.Services;
 using Microsoft.EntityFrameworkCore;
@@ -38,6 +40,8 @@ public static class ApplicationServiceExtensions
         services.AddScoped<ILocationService, LocationService>();
 
         services.AddScoped<IAreaRepository, AreaRepository>();
+
+        services.AddScoped<IDuplicateChecker, DuplicateChecker>();
 
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 

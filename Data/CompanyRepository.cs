@@ -11,7 +11,7 @@ namespace Mawared.Data
         public async Task<Company?> GetCompanyByIdAsync(Guid id)
         {
             return await _context.Companies
-                .Include(o => o.Admin)
+                .Include(o => o.Admin) 
                 .Include(o => o.Area)
                 .FirstOrDefaultAsync(o => o.Id == id);
         }

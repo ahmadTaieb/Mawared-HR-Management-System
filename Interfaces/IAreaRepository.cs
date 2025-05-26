@@ -1,4 +1,6 @@
 ﻿using Mawared.Entities;
+using System.Threading.Tasks;
+using System;
 
 namespace Mawared.Interfaces
 {
@@ -7,6 +9,6 @@ namespace Mawared.Interfaces
         Task<Guid> CreateArea(Area area);
 
         Task<Guid?> CheckAreaIfExists(string country, string region, string city, string? addressAr, string? addressEn);
-        Task<Area?> GetAreaByIdAsync( Guid Id);
+        Task<Area?> GetAreaByIdAsync(Guid Id);
     }
 }

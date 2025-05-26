@@ -88,7 +88,7 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .HasOne(r => r.ParentRegistration)
             .WithMany(r => r.SubRegistrations)
             .HasForeignKey(r => r.ParentRegistrationId)
-            .OnDelete(DeleteBehavior.SetNull); 
+            .OnDelete(DeleteBehavior.NoAction); 
 
 
     }
