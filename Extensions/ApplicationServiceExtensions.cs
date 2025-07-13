@@ -43,6 +43,37 @@ public static class ApplicationServiceExtensions
 
         services.AddScoped<IDuplicateChecker, DuplicateChecker>();
 
+        services.AddScoped<IAppUserService, AppUserService>();
+        services.AddScoped<IFileStorageService, FileStorageService>();
+
+        services.AddScoped<IFamilyMemberRepository, FamilyMemberRepository>();
+        services.AddScoped<IFamilyMemberService, FamilyMemberService>();
+        services.AddScoped<IEducationRepository, EducationRepository>();
+        services.AddScoped<IEducationService, EducationService>();
+
+        services.AddScoped<IAuditLogRepository, AuditLogRepository>();
+        services.AddScoped<IContractRepository, ContractRepository>();
+        services.AddScoped<IContractService, ContractService>();
+
+        services.AddScoped<IScheduledChangeService, ScheduledChangeService>();
+        services.AddScoped<IScheduledChangeRepository, ScheduledChangeRepository>();
+
+        services.AddScoped<IPreviousRecordRepository, PreviousRecordrepository>();
+        services.AddScoped<IPreviousRecordService, PreviousRecordService>();
+
+        services.AddScoped<ISalaryRepository, SalaryRepository>();
+        services.AddScoped<ISalaryService, SalaryService>();
+
+        services.AddScoped<ITransactionRepository, TransactionRepository>();
+        services.AddScoped<ITransactionService, TransactionService>();
+
+        services.AddScoped<IDocumentTypeRepository, DocumentTypeRepository>();
+        services.AddScoped<IDocumentTypeService, DocumentTypeService>();
+
+        services.AddScoped<IDocumentUserService, DocumentUserService>();
+        services.AddScoped<IDocumentUserRepository, DocumentUserRepository>();
+
+
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 
         return services;

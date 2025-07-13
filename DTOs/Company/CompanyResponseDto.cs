@@ -4,6 +4,7 @@ namespace Mawared.DTOs.Company
 {
     public class CompanyResponseDto
     {
+        public Guid Id { get; set; }
         public Guid AdminId { get; set; }
         public string AdminName { get; set; }
         public string NameAr { get; set; }

@@ -58,7 +58,7 @@ namespace Mawared.Controllers
 
         }
 
-        [HttpPut("general-Info{id}")]
+        [HttpPut("general-Info/{id}")]
         public async Task<IActionResult> UpdateGeneralInformation(Guid id, [FromBody] GeneralInformationDto companyDto)
         {
             if (companyDto is null) return BadRequest("data that you sent is empty");

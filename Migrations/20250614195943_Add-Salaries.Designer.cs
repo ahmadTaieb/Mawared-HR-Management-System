@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Mawared.Migrations
 {
     [DbContext(typeof(DataContext))]
-    [Migration("20250520202321_add")]
-    partial class add
+    [Migration("20250614195943_Add-Salaries")]
+    partial class AddSalaries
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -62,9 +62,21 @@ namespace Mawared.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("AddressAttachmentUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("BuildingNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("BusinessUnitId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("City")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("CompanyId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
@@ -80,6 +92,12 @@ namespace Mawared.Migrations
                     b.Property<DateOnly>("DateOfBirth")
                         .HasColumnType("date");
 
+                    b.Property<Guid?>("DepartmentId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("District")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Email")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -87,7 +105,52 @@ namespace Mawared.Migrations
                     b.Property<bool>("EmailConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("EmergencyContactAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EmergencyContactName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EmergencyContactRelationShip")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("EmergencyContactTelephone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("EmploymentType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FullNameAr")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FullNameEn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Gender")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GradeAr")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("GradeEn")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid?>("GroupId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("Id_IqamaIssueDate")
+                        .HasColumnType("date");
+
+                    b.Property<DateOnly?>("Id_IqamaIssueExpiry")
+                        .HasColumnType("date");
+
+                    b.Property<string>("Id_IqamaIssuePlace")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Id_IqamaNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
@@ -97,12 +160,24 @@ namespace Mawared.Migrations
                     b.Property<string>("Introduction")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("IqamaProfession")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("IqamaUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("JobTitleId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<string>("KnownAs")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("LastActive")
                         .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("LineManagerId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
@@ -113,6 +188,13 @@ namespace Mawared.Migrations
                     b.Property<string>("LookingFor")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("MaritalStatus")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Nationality")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("NormalizedEmail")
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
@@ -121,7 +203,28 @@ namespace Mawared.Migrations
                         .HasMaxLength(256)
                         .HasColumnType("nvarchar(256)");
 
+                    b.Property<DateOnly?>("PassportExpiryDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("PassportFile")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly?>("PassportIssueDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("PassportIssuePlace")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PassportNumber")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PersonalEmail")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("PhoneNumber")
@@ -130,7 +233,23 @@ namespace Mawared.Migrations
                     b.Property<bool>("PhoneNumberConfirmed")
                         .HasColumnType("bit");
 
+                    b.Property<string>("PostalCode")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Religion")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SequentialNumber")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ShortAddress")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StreatName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<bool>("TwoFactorEnabled")
@@ -141,6 +260,14 @@ namespace Mawared.Migrations
                         .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BusinessUnitId");
+
+                    b.HasIndex("CompanyId");
+
+                    b.HasIndex("DepartmentId");
+
+                    b.HasIndex("LineManagerId");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -195,6 +322,41 @@ namespace Mawared.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Areas");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.AuditLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("ChangedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("ChangedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("EntityId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("EntityName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NewValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OldValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PropertyName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("AuditLogs");
                 });
 
             modelBuilder.Entity("Mawared.Entities.BusinessUnit", b =>
@@ -268,6 +430,9 @@ namespace Mawared.Migrations
                     b.Property<string>("FaxNumber")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("LastEmployeeNumber")
+                        .HasColumnType("int");
+
                     b.Property<string>("LogoUrl")
                         .HasColumnType("nvarchar(max)");
 
@@ -330,6 +495,49 @@ namespace Mawared.Migrations
                         .IsUnique();
 
                     b.ToTable("CompanyNotificationSettings");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.Contract", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AppUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<bool>("AutoReNew")
+                        .HasColumnType("bit");
+
+                    b.Property<TimeSpan>("ContractReminder")
+                        .HasColumnType("time");
+
+                    b.Property<int>("ContractType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ContractUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<TimeSpan>("Period")
+                        .HasColumnType("time");
+
+                    b.Property<TimeSpan?>("ProbationPeriod")
+                        .HasColumnType("time");
+
+                    b.Property<DateOnly>("StartDate")
+                        .HasColumnType("date");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.Property<bool>("TurnContractToIndefinite")
+                        .HasColumnType("bit");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.ToTable("Contracts");
                 });
 
             modelBuilder.Entity("Mawared.Entities.Department", b =>
@@ -409,6 +617,99 @@ namespace Mawared.Migrations
                     b.ToTable("Documents");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.Education", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AppUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Degree")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("GraduationDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("InstituteName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Major")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("StudyLength")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.ToTable("Educations");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.FamilyMember", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AppUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly?>("DateOfBirth")
+                        .HasColumnType("date");
+
+                    b.Property<int>("Documentnumber")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Gender")
+                        .HasColumnType("int");
+
+                    b.Property<int>("InsuranceNumber")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("MaritalStatus")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly?>("MedicalInsuranceExpiryDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("NameAr")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Nationality")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly?>("PassportExpiryDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("PassportNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RelationShip")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.ToTable("FamilyMembers");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Location", b =>
                 {
                     b.Property<Guid>("Id")
@@ -452,18 +753,56 @@ namespace Mawared.Migrations
                     b.ToTable("Locations");
                 });
 
-            modelBuilder.Entity("Mawared.Entities.Registration", b =>
+            modelBuilder.Entity("Mawared.Entities.PreviousRecord", b =>
                 {
                     b.Property<Guid>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<string>("CommercialRegistrationNameAr")
+                    b.Property<Guid>("AppUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AttachmentUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ChangedBy")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("CommercialRegistrationNameEn")
+                    b.Property<DateOnly>("EditDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("EditItem")
+                        .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("EffectiveDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("New")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Old")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.ToTable("PreviousRecords");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.Registration", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("CommercialRegistrationNumber")
                         .IsRequired()
@@ -477,6 +816,13 @@ namespace Mawared.Migrations
 
                     b.Property<string>("GOSISubscriptionNumber")
                         .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameAr")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NameEn")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("OrgNoInMinistryOfLabour")
@@ -502,6 +848,98 @@ namespace Mawared.Migrations
                     b.HasIndex("ParentRegistrationId");
 
                     b.ToTable("Registrations");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.Salary", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AppUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PayrollAdministrator")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.ToTable("Salaries");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.SalaryComponent", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<decimal>("Amount")
+                        .HasPrecision(18, 2)
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("SalaryId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SalaryId");
+
+                    b.ToTable("SalaryComponents");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.ScheduledChange", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AppUserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AttachmentUrl")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ChangedBy")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("EditDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("EditItem")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateOnly>("EffectiveDate")
+                        .HasColumnType("date");
+
+                    b.Property<string>("New")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Old")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AppUserId");
+
+                    b.ToTable("ScheduledChanges");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -592,6 +1030,34 @@ namespace Mawared.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("Mawared.Entities.AppUser", b =>
+                {
+                    b.HasOne("Mawared.Entities.BusinessUnit", "BusinessUnit")
+                        .WithMany()
+                        .HasForeignKey("BusinessUnitId");
+
+                    b.HasOne("Mawared.Entities.Company", "Company")
+                        .WithMany()
+                        .HasForeignKey("CompanyId");
+
+                    b.HasOne("Mawared.Entities.Department", "Department")
+                        .WithMany("Employees")
+                        .HasForeignKey("DepartmentId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("Mawared.Entities.AppUser", "LineManager")
+                        .WithMany()
+                        .HasForeignKey("LineManagerId");
+
+                    b.Navigation("BusinessUnit");
+
+                    b.Navigation("Company");
+
+                    b.Navigation("Department");
+
+                    b.Navigation("LineManager");
+                });
+
             modelBuilder.Entity("Mawared.Entities.AppUserRole", b =>
                 {
                     b.HasOne("Mawared.Entities.AppRole", "Role")
@@ -659,6 +1125,17 @@ namespace Mawared.Migrations
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.Contract", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "AppUser")
+                        .WithMany("Contracts")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Department", b =>
                 {
                     b.HasOne("Mawared.Entities.Company", "Company")
@@ -668,7 +1145,7 @@ namespace Mawared.Migrations
                         .IsRequired();
 
                     b.HasOne("Mawared.Entities.AppUser", "Manager")
-                        .WithMany()
+                        .WithMany("ManagedDepartments")
                         .HasForeignKey("ManagerId")
                         .OnDelete(DeleteBehavior.SetNull);
 
@@ -695,6 +1172,28 @@ namespace Mawared.Migrations
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.Education", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "AppUser")
+                        .WithMany("Educations")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.FamilyMember", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "AppUser")
+                        .WithMany("FamilyMembers")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Location", b =>
                 {
                     b.HasOne("Mawared.Entities.Company", "Company")
@@ -718,6 +1217,17 @@ namespace Mawared.Migrations
                     b.Navigation("Parent");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.PreviousRecord", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "AppUser")
+                        .WithMany("PreviousRecords")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Registration", b =>
                 {
                     b.HasOne("Mawared.Entities.Company", "Company")
@@ -734,6 +1244,39 @@ namespace Mawared.Migrations
                     b.Navigation("Company");
 
                     b.Navigation("ParentRegistration");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.Salary", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "AppUser")
+                        .WithMany()
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.SalaryComponent", b =>
+                {
+                    b.HasOne("Mawared.Entities.Salary", "Salary")
+                        .WithMany("Components")
+                        .HasForeignKey("SalaryId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Salary");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.ScheduledChange", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "AppUser")
+                        .WithMany("ScheduledChanges")
+                        .HasForeignKey("AppUserId")
+                        .OnDelete(DeleteBehavior.NoAction)
+                        .IsRequired();
+
+                    b.Navigation("AppUser");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
@@ -779,6 +1322,18 @@ namespace Mawared.Migrations
 
             modelBuilder.Entity("Mawared.Entities.AppUser", b =>
                 {
+                    b.Navigation("Contracts");
+
+                    b.Navigation("Educations");
+
+                    b.Navigation("FamilyMembers");
+
+                    b.Navigation("ManagedDepartments");
+
+                    b.Navigation("PreviousRecords");
+
+                    b.Navigation("ScheduledChanges");
+
                     b.Navigation("UserRoles");
                 });
 
@@ -798,6 +1353,8 @@ namespace Mawared.Migrations
 
             modelBuilder.Entity("Mawared.Entities.Department", b =>
                 {
+                    b.Navigation("Employees");
+
                     b.Navigation("SubDepartments");
                 });
 
@@ -809,6 +1366,11 @@ namespace Mawared.Migrations
             modelBuilder.Entity("Mawared.Entities.Registration", b =>
                 {
                     b.Navigation("SubRegistrations");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.Salary", b =>
+                {
+                    b.Navigation("Components");
                 });
 #pragma warning restore 612, 618
         }

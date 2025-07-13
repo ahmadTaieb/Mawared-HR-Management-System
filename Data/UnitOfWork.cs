@@ -1,5 +1,6 @@
 ﻿using Mawared.Entities;
 using Mawared.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using System.Threading.Tasks;
 
 namespace Mawared.Data;
@@ -14,7 +15,16 @@ public class UnitOfWork(
     IBusinessUnitRepository businessUnitRepository,
     IRegistrationRepository registrationRepository,
     ILocationRepository locationRepository,
-    IAreaRepository areaRepository
+    IAreaRepository areaRepository,
+    IFamilyMemberRepository familyMemberRepository,
+    IEducationRepository educationRepository,
+    IAuditLogRepository auditLogRepository,
+    IContractRepository contractRepository,
+    IScheduledChangeRepository scheduledChangeRepository,
+    IPreviousRecordRepository previousRecordRepository,
+    ISalaryRepository salaryRepository,
+    ITransactionRepository transactionRepository,
+    IDocumentTypeRepository documentTypeRepository
 ) : IUnitOfWork
 {
     public DataContext Context => context;
@@ -27,26 +37,25 @@ public class UnitOfWork(
     public IRegistrationRepository RegistrationRepository => registrationRepository;
     public ILocationRepository LocationRepository => locationRepository;
     public IAreaRepository AreaRepository => areaRepository;
+    public IFamilyMemberRepository FamilyMemberRepository => familyMemberRepository;
+    public IEducationRepository EducationRepository => educationRepository;
+    public IAuditLogRepository AuditLogRepository => auditLogRepository;
+    public IContractRepository ContractRepository => contractRepository;
+    public IPreviousRecordRepository PreviousRecordRepository => previousRecordRepository;
+    public IScheduledChangeRepository ScheduledChangeRepository => scheduledChangeRepository;
+    public ISalaryRepository SalaryRepository => salaryRepository;
+    public ITransactionRepository TransactionRepository => transactionRepository;
+    public IDocumentTypeRepository DocumentTypeRepository => documentTypeRepository;
+
     public async Task<bool> Complete()
-    {
+    {  
         return await context.SaveChangesAsync() > 0;
     }
+
 
     public bool HasChanges()
     {
         return context.ChangeTracker.HasChanges();
-    }
-
-    public async Task<Guid> CreateArea(Area area)
-    {
-        context.Areas.Add(area);   
-        return  area.Id; 
-    }
-
-    public async Task<Guid?> CheckAreaIfExists(string country,string region,string city,string? addressAr,string? addressEn)
-    {
-        var area = context.Areas.FirstOrDefault(x=> x.Country == country && x.City == city && x.Region == region&& x.AddressEn == addressEn && x.AddressAr == addressAr);
-        return  area?.Id;
     }
 }
 

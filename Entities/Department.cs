@@ -26,6 +26,8 @@ namespace Mawared.Entities
         public DateTime? UpdatedAt { get; set; }
 
         public ICollection<Department> SubDepartments { get; set; } =[];
+        public ICollection<AppUser> Employees { get; set; } =[];
+
 
     }
 }

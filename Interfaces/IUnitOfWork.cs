@@ -13,6 +13,15 @@ public interface IUnitOfWork
     IRegistrationRepository RegistrationRepository { get; }
     ILocationRepository LocationRepository { get; }
     IAreaRepository AreaRepository { get; }
+    IFamilyMemberRepository FamilyMemberRepository { get; }
+    IEducationRepository EducationRepository { get; }
+    IAuditLogRepository AuditLogRepository { get; }
+    IContractRepository ContractRepository { get; }
+    IPreviousRecordRepository PreviousRecordRepository { get; }
+    IScheduledChangeRepository ScheduledChangeRepository { get; }
+    ISalaryRepository SalaryRepository { get; }
+    ITransactionRepository TransactionRepository { get; }
+    IDocumentTypeRepository DocumentTypeRepository { get; }
     Task<bool> Complete();
     bool HasChanges();
     

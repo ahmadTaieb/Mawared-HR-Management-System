@@ -46,7 +46,7 @@ namespace Mawared.Services
             if (dto.File == null || dto.File.Length == 0)
                 return null;
 
-            var company = _unitOfWork.CompanyRepository.GetCompanyByIdAsync(dto.CompanyId);
+            var company =await _unitOfWork.CompanyRepository.GetCompanyByIdAsync(dto.CompanyId);
             if (company == null)
             {
                 throw new KeyNotFoundException($"company with id {dto.CompanyId} not found");
@@ -67,7 +67,7 @@ namespace Mawared.Services
             {
                 await dto.File.CopyToAsync(stream);
             }
-
+            await _unitOfWork.Complete();
             var document = new Document
             {
                 CompanyId = dto.CompanyId,
