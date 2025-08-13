@@ -79,6 +79,12 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .HasForeignKey(a => a.DepartmentId)
             .OnDelete(DeleteBehavior.SetNull);
 
+        builder.Entity<AppUser>()
+            .HasOne(a => a.Location)
+            .WithMany(d => d.Employees)
+            .HasForeignKey(a => a.LocationId)
+            .OnDelete(DeleteBehavior.SetNull);
+
         //builder.Entity<Department>()
         //    .HasOne(d => d.Manager)
         //    .WithMany()

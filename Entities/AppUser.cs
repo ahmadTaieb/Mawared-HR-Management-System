@@ -70,6 +70,9 @@ public class AppUser : IdentityUser<Guid>
     public Guid? DepartmentId { get; set; }
     public Department? Department { get; set; }
 
+    public Guid? LocationId { get; set; }
+    public Location? Location { get; set; }
+
     public ICollection<Department> ManagedDepartments { get; set; } =[];
 
 
