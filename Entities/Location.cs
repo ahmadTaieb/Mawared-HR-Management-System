@@ -25,9 +25,6 @@ namespace Mawared.Entities
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
         public DateTime? UpdatedAt { get; set; }
-
-        public ICollection<AppUser> Employees { get; set; } = [];
-
     }
 }
     
