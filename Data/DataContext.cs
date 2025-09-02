@@ -31,6 +31,12 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
     public DbSet<DocumentUser> DocumentUsers { get; set; }
     public DbSet<AssetType> AssetTypes { get; set; }
     public DbSet<Asset> Assets { get; set; }
+    public DbSet<CompanyPolicy> CompanyPolicies { get; set; }
+    public DbSet<PolicyRule> PolicyRules { get; set; }
+    public DbSet<Attendance> Attendances { get; set; }
+    public DbSet<AttendanceBreak> AttendanceBreaks { get; set; }
+    public DbSet<LeaveRequest> LeaveRequests { get; set; }
+    public DbSet<LeaveBalance> LeaveBalances { get; set; }
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
@@ -137,10 +143,61 @@ public class DataContext(DbContextOptions options) : IdentityDbContext<AppUser, 
             .HasOne(t => t.AppUser)
             .WithMany(s=>s.Transactions)
             .HasForeignKey(t => t.AppUserId)
-            .OnDelete(DeleteBehavior.NoAction); 
+            .OnDelete(DeleteBehavior.NoAction);
 
+        builder.Entity<AppUser>()
+        .HasOne(u => u.Location)
+        .WithMany(l => l.Employees)
+        .HasForeignKey(u => u.LocationId)
+        .OnDelete(DeleteBehavior.NoAction);
 
+        builder.Entity<PolicyRule>()
+                .HasOne(r => r.Policy)
+                .WithMany(p => p.PolicyRules)
+                .HasForeignKey(r => r.PolicyId)
+                .OnDelete(DeleteBehavior.Cascade);
 
+        builder.Entity<CompanyPolicy>()
+                .HasOne(p => p.Company)
+                .WithMany(c => c.CompanyPolicies)
+                .HasForeignKey(p => p.CompanyId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<Attendance>()
+                .HasOne(a => a.Employee)
+                .WithMany(u => u.Attendances) 
+                .HasForeignKey(a => a.EmployeeId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<AppUser>()
+                .HasMany(u => u.Attendances)
+                .WithOne(a => a.Employee)
+                .HasForeignKey(a => a.EmployeeId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<Attendance>()
+            .HasMany(a => a.Breaks)
+            .WithOne(b => b.Attendance)
+            .HasForeignKey(b => b.AttendanceId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<LeaveRequest>()
+            .HasOne(l => l.Employee)
+            .WithMany() 
+            .HasForeignKey(l => l.EmployeeId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        builder.Entity<LeaveRequest>()
+            .HasOne(l => l.ApprovedBy)
+            .WithMany()
+            .HasForeignKey(l => l.ApprovedById)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        builder.Entity<LeaveBalance>()
+            .HasOne(lb => lb.Employee)
+            .WithOne()
+            .HasForeignKey<LeaveBalance>(lb => lb.EmployeeId)
+            .OnDelete(DeleteBehavior.Cascade);
 
 
 

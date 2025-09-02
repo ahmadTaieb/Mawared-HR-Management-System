@@ -1,0 +1,3 @@
+﻿namespace Mawared.DTOs.Attenance
+{
+}

@@ -29,6 +29,7 @@ namespace Mawared.Entities
         public virtual ICollection<Registration> Registrations { get; set; } = new List<Registration>();
         public virtual ICollection<Document> Documents { get; set; } = new List<Document>();
         public virtual ICollection<BusinessUnit> BusinessUnits { get; set; } = new List<BusinessUnit>();
+        public virtual ICollection<CompanyPolicy> CompanyPolicies { get; set; } = [];
 
 
     }

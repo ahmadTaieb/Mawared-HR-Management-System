@@ -1,5 +1,6 @@
 ﻿using Mawared.Data;
 using Mawared.Entities;
+using Microsoft.EntityFrameworkCore;
 
 namespace Mawared.Interfaces;
 
@@ -25,6 +26,9 @@ public interface IUnitOfWork
     IDocumentTypeRepository DocumentTypeRepository { get; }
     IAssetTypeRepository AssetTypeRepository { get; }
     IAssetRepository AssetRepository { get; }
+    IAttendanceRepository AttendanceRepository { get; }
+
+     ICompanyPolicyRepository PolicyRepository { get; }
     Task<bool> Complete();
     bool HasChanges();
     

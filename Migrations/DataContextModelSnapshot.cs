@@ -176,6 +176,9 @@ namespace Mawared.Migrations
                     b.Property<Guid?>("LineManagerId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid?>("LocationId")
+                        .HasColumnType("uniqueidentifier");
+
                     b.Property<bool>("LockoutEnabled")
                         .HasColumnType("bit");
 
@@ -265,6 +268,8 @@ namespace Mawared.Migrations
                     b.HasIndex("DepartmentId");
 
                     b.HasIndex("LineManagerId");
+
+                    b.HasIndex("LocationId");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -401,6 +406,63 @@ namespace Mawared.Migrations
                     b.HasIndex("CompanyId");
 
                     b.ToTable("AssetTypes");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.Attendance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CheckInTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("CheckOutTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Location")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.ToTable("Attendances");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.AttendanceBreak", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid>("AttendanceId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("BreakInTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("BreakOutTime")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Location")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("AttendanceId");
+
+                    b.ToTable("AttendanceBreaks");
                 });
 
             modelBuilder.Entity("Mawared.Entities.AuditLog", b =>
@@ -574,6 +636,67 @@ namespace Mawared.Migrations
                         .IsUnique();
 
                     b.ToTable("CompanyNotificationSettings");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.CompanyPolicy", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AppliesTo")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<Guid>("CompanyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid>("CreatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<DateTime?>("EffectiveFrom")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("EffectiveTo")
+                        .HasColumnType("datetime2");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("PolicyType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("UpdatedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Value")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CompanyId");
+
+                    b.ToTable("CompanyPolicies");
                 });
 
             modelBuilder.Entity("Mawared.Entities.Contract", b =>
@@ -840,6 +963,107 @@ namespace Mawared.Migrations
                     b.ToTable("FamilyMembers");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.LeaveBalance", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("AnnualLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("EmergencyLeave")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("LastUpdated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("MaternityLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("SickLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UnpaidLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsedAnnualLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsedEmergencyLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsedMaternityLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsedSickLeave")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UsedUnpaidLeave")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("EmployeeId")
+                        .IsUnique();
+
+                    b.ToTable("LeaveBalances");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.LeaveRequest", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime?>("ApprovalDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<Guid?>("ApprovedById")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("AttachmentUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<Guid>("EmployeeId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateTime>("EndDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("LeaveType")
+                        .HasColumnType("int");
+
+                    b.Property<string>("MedicalReportUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<DateTime>("RequestDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("StartDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ApprovedById");
+
+                    b.HasIndex("EmployeeId");
+
+                    b.ToTable("LeaveRequests");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Location", b =>
                 {
                     b.Property<Guid>("Id")
@@ -856,6 +1080,9 @@ namespace Mawared.Migrations
                         .HasColumnType("int");
 
                     b.Property<Guid?>("ManagerId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<Guid?>("ManagerId1")
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("NameAr")
@@ -876,11 +1103,45 @@ namespace Mawared.Migrations
 
                     b.HasIndex("CompanyId");
 
-                    b.HasIndex("ManagerId");
+                    b.HasIndex("ManagerId1");
 
                     b.HasIndex("ParentId");
 
                     b.ToTable("Locations");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.PolicyRule", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<string>("Action")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("Condition")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("ErrorMessage")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<Guid>("PolicyId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Priority")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PolicyId");
+
+                    b.ToTable("PolicyRules");
                 });
 
             modelBuilder.Entity("Mawared.Entities.PreviousRecord", b =>
@@ -1219,6 +1480,11 @@ namespace Mawared.Migrations
                         .WithMany()
                         .HasForeignKey("LineManagerId");
 
+                    b.HasOne("Mawared.Entities.Location", "Location")
+                        .WithMany("Employees")
+                        .HasForeignKey("LocationId")
+                        .OnDelete(DeleteBehavior.NoAction);
+
                     b.Navigation("BusinessUnit");
 
                     b.Navigation("Company");
@@ -1226,6 +1492,8 @@ namespace Mawared.Migrations
                     b.Navigation("Department");
 
                     b.Navigation("LineManager");
+
+                    b.Navigation("Location");
                 });
 
             modelBuilder.Entity("Mawared.Entities.AppUserRole", b =>
@@ -1277,6 +1545,28 @@ namespace Mawared.Migrations
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.Attendance", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "Employee")
+                        .WithMany("Attendances")
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.AttendanceBreak", b =>
+                {
+                    b.HasOne("Mawared.Entities.Attendance", "Attendance")
+                        .WithMany("Breaks")
+                        .HasForeignKey("AttendanceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Attendance");
+                });
+
             modelBuilder.Entity("Mawared.Entities.BusinessUnit", b =>
                 {
                     b.HasOne("Mawared.Entities.Company", "Company")
@@ -1319,6 +1609,17 @@ namespace Mawared.Migrations
                     b.HasOne("Mawared.Entities.Company", "Company")
                         .WithOne("NotificationSettings")
                         .HasForeignKey("Mawared.Entities.CompanyNotificationSettings", "CompanyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Company");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.CompanyPolicy", b =>
+                {
+                    b.HasOne("Mawared.Entities.Company", "Company")
+                        .WithMany("CompanyPolicies")
+                        .HasForeignKey("CompanyId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -1413,6 +1714,35 @@ namespace Mawared.Migrations
                     b.Navigation("AppUser");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.LeaveBalance", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "Employee")
+                        .WithOne()
+                        .HasForeignKey("Mawared.Entities.LeaveBalance", "EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Employee");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.LeaveRequest", b =>
+                {
+                    b.HasOne("Mawared.Entities.AppUser", "ApprovedBy")
+                        .WithMany()
+                        .HasForeignKey("ApprovedById")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("Mawared.Entities.AppUser", "Employee")
+                        .WithMany()
+                        .HasForeignKey("EmployeeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ApprovedBy");
+
+                    b.Navigation("Employee");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Location", b =>
                 {
                     b.HasOne("Mawared.Entities.Company", "Company")
@@ -1423,7 +1753,7 @@ namespace Mawared.Migrations
 
                     b.HasOne("Mawared.Entities.AppUser", "Manager")
                         .WithMany()
-                        .HasForeignKey("ManagerId");
+                        .HasForeignKey("ManagerId1");
 
                     b.HasOne("Mawared.Entities.Location", "Parent")
                         .WithMany("SubLocations")
@@ -1434,6 +1764,17 @@ namespace Mawared.Migrations
                     b.Navigation("Manager");
 
                     b.Navigation("Parent");
+                });
+
+            modelBuilder.Entity("Mawared.Entities.PolicyRule", b =>
+                {
+                    b.HasOne("Mawared.Entities.CompanyPolicy", "Policy")
+                        .WithMany("PolicyRules")
+                        .HasForeignKey("PolicyId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Policy");
                 });
 
             modelBuilder.Entity("Mawared.Entities.PreviousRecord", b =>
@@ -1552,6 +1893,8 @@ namespace Mawared.Migrations
 
             modelBuilder.Entity("Mawared.Entities.AppUser", b =>
                 {
+                    b.Navigation("Attendances");
+
                     b.Navigation("Contracts");
 
                     b.Navigation("Educations");
@@ -1569,9 +1912,16 @@ namespace Mawared.Migrations
                     b.Navigation("UserRoles");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.Attendance", b =>
+                {
+                    b.Navigation("Breaks");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Company", b =>
                 {
                     b.Navigation("BusinessUnits");
+
+                    b.Navigation("CompanyPolicies");
 
                     b.Navigation("Departments");
 
@@ -1583,6 +1933,11 @@ namespace Mawared.Migrations
                     b.Navigation("Registrations");
                 });
 
+            modelBuilder.Entity("Mawared.Entities.CompanyPolicy", b =>
+                {
+                    b.Navigation("PolicyRules");
+                });
+
             modelBuilder.Entity("Mawared.Entities.Department", b =>
                 {
                     b.Navigation("Employees");
@@ -1592,6 +1947,8 @@ namespace Mawared.Migrations
 
             modelBuilder.Entity("Mawared.Entities.Location", b =>
                 {
+                    b.Navigation("Employees");
+
                     b.Navigation("SubLocations");
                 });
 

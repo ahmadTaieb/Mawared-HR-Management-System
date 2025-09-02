@@ -26,7 +26,10 @@ public class UnitOfWork(
     ITransactionRepository transactionRepository,
     IDocumentTypeRepository documentTypeRepository,
     IAssetTypeRepository assetTypeRepository,
-    IAssetRepository assetRepository
+    IAssetRepository assetRepository,
+    IAttendanceRepository attendanceRepository,
+    ICompanyPolicyRepository companyPolicyRepository
+    
 ) : IUnitOfWork
 {
     public DataContext Context => context;
@@ -50,6 +53,8 @@ public class UnitOfWork(
     public IDocumentTypeRepository DocumentTypeRepository => documentTypeRepository;
     public IAssetTypeRepository AssetTypeRepository => assetTypeRepository;
     public IAssetRepository AssetRepository => assetRepository;
+    public IAttendanceRepository AttendanceRepository => attendanceRepository;
+    public ICompanyPolicyRepository PolicyRepository => companyPolicyRepository;
 
     public async Task<bool> Complete()
     {  
