@@ -95,7 +95,7 @@ public class AppUser : IdentityUser<Guid>
     public ICollection<ScheduledChange> ScheduledChanges { get; set; } = [];
     public ICollection<PreviousRecord> PreviousRecords { get; set; } = [];
     public ICollection<Transaction> Transactions { get; set; } = [];
-
+    public ICollection<Attendance> Attendances { get; set; } = [];
 
 
 }

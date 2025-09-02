@@ -1,4 +1,5 @@
 ﻿using Mawared.Data;
+using Mawared.Data.Mawared.Repositories;
 using Mawared.Helpers;
 using Mawared.Helpers.Interfaces;
 using Mawared.Interfaces;
@@ -78,6 +79,16 @@ public static class ApplicationServiceExtensions
         services.AddScoped<IAssetRepository, AssetRepository>();
         services.AddScoped<IAssetService, AssetService>();
 
+        services.AddScoped<ICompanyPolicyRepository, CompanyPolicyRepository>();
+        services.AddScoped<IPolicyService, PolicyService>();
+
+        services.AddScoped<IDataSeedService, DataSeedService>();
+
+        services.AddScoped<IAttendanceRepository, AttendanceRepository>();
+        services.AddScoped<IAttendanceService, AttendanceService>();
+
+        services.AddScoped<ILeaveRepository,LeaveRepository>();
+        services.AddScoped<ILeaveService, LeaveService>();
 
         services.AddAutoMapper(AppDomain.CurrentDomain.GetAssemblies());
 

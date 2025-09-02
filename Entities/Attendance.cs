@@ -9,6 +9,7 @@
         public DateTime? CheckOutTime { get; set; }
         public AttendanceStatus Status { get; set; } 
         public string Location { get; set; } // إحداثيات GPS أو اسم الموقع
+        public ICollection<AttendanceBreak> Breaks { get; set; } = new List<AttendanceBreak>();
     }
 
     public enum AttendanceStatus

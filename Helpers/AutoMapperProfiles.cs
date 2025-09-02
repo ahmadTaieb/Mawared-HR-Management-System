@@ -3,12 +3,14 @@ using Mawared.DTOs;
 using Mawared.DTOs.Area;
 using Mawared.DTOs.Asset;
 using Mawared.DTOs.AssetType;
+using Mawared.DTOs.Attenance;
 using Mawared.DTOs.BusinessUnit;
 using Mawared.DTOs.Company;
 using Mawared.DTOs.Document;
 using Mawared.DTOs.DocumentUser;
 using Mawared.DTOs.Employee;
 using Mawared.DTOs.Employee.Contracts;
+using Mawared.DTOs.Leaves;
 using Mawared.DTOs.Registration;
 using Mawared.DTOs.Transaction;
 using Mawared.Entities;
@@ -216,8 +218,35 @@ public class AutoMapperProfiles : Profile
         CreateMap<Asset, AssetCreateDto>().ReverseMap();
         CreateMap<Asset, AssetUpdateDto>().ReverseMap();
 
+        CreateMap<AttendanceCreateDto, Attendance>();
+        CreateMap<AttendanceUpdateDto, Attendance>();
+        CreateMap<AttendanceBreak, BreakDto>()
+            .ForMember(dest => dest.BreakTime, opt => opt.MapFrom(src => src.BreakInTime))
+            .ForMember(dest => dest.BreakOutTime, opt => opt.MapFrom(src => src.BreakOutTime));
 
+        CreateMap<Attendance, AttendanceResponseDto>()
+            .ForMember(dest => dest.EmployeeName, opt => opt.MapFrom(src => src.Employee.UserName))
+            .ForMember(dest => dest.WorkDuration, opt => opt.MapFrom(src =>
+                src.CheckOutTime.HasValue ? src.CheckOutTime.Value - src.CheckInTime : (TimeSpan?)null))
+            .ForMember(dest => dest.StatusName, opt => opt.MapFrom(src => src.Status.ToString()))
+            .ForMember(dest => dest.Breaks, opt => opt.MapFrom(src => src.Breaks));
 
+        CreateMap<LeaveRequestCreateDto, LeaveRequest>();
+
+        CreateMap<LeaveRequest, LeaveRequestResponseDto>()
+            .ForMember(d => d.EmployeeName, o => o.MapFrom(s => s.Employee != null ? s.Employee.UserName : string.Empty))
+            .ForMember(d => d.LeaveTypeName, o => o.MapFrom(s => s.LeaveType.ToString()))
+            .ForMember(d => d.StatusName, o => o.MapFrom(s => s.Status.ToString()))
+            .ForMember(d => d.Duration, o => o.MapFrom(s => (s.EndDate.Date - s.StartDate.Date).Days + 1))
+            .ForMember(d => d.ApprovedByName, o => o.MapFrom(s => s.ApprovedBy != null ? s.ApprovedBy.UserName : null));
+
+        CreateMap<LeaveBalance, LeaveBalanceDto>()
+            .ForMember(d => d.EmployeeName, o => o.MapFrom(s => s.Employee.UserName))
+            .ForMember(d => d.RemainingAnnualLeave, o => o.MapFrom(s => s.AnnualLeave - s.UsedAnnualLeave))
+            .ForMember(d => d.RemainingSickLeave, o => o.MapFrom(s => s.SickLeave - s.UsedSickLeave))
+            .ForMember(d => d.RemainingEmergencyLeave, o => o.MapFrom(s => s.EmergencyLeave - s.UsedEmergencyLeave))
+            .ForMember(d => d.RemainingMaternityLeave, o => o.MapFrom(s => s.MaternityLeave - s.UsedMaternityLeave))
+            .ForMember(d => d.RemainingUnpaidLeave, o => o.MapFrom(s => s.UnpaidLeave - s.UsedUnpaidLeave));
 
         CreateMap<string, DateOnly>().ConvertUsing(s => DateOnly.Parse(s));
         CreateMap<DateTime, DateTime>().ConvertUsing(d => DateTime.SpecifyKind(d, DateTimeKind.Utc));
